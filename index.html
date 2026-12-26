@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>REET साथी — 8-माह स्टडी ट्रैकर (ऑफ़लाइन)</title>
+  <style>
+    :root {
+      --bg-page: #EEF2FF;
+      --bg-shell: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --bg-input: #FFFFFF;
+      --border: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-soft: #475569;
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-soft: #CCFBF1;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --hero-bg: linear-gradient(135deg, #4338CA 0%, #0D9488 100%);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg-page: #0B1120;
+      --bg-shell: #0F172A;
+      --bg-card: #1E293B;
+      --bg-soft: #273549;
+      --bg-input: #0F172A;
+      --border: #334155;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+      --primary: #818CF8;
+      --primary-hover: #6366F1;
+      --primary-soft: #1E1B4B;
+      --teal: #2DD4BF;
+      --teal-soft: #134E4A;
+      --emerald: #34D399;
+      --emerald-soft: #064E3B;
+      --emerald-border: #059669;
+      --amber: #FBBF24;
+      --amber-soft: #451A03;
+      --amber-border: #B45309;
+      --rose: #FB7185;
+      --rose-soft: #4C0519;
+      --rose-border: #BE123C;
+      --hero-bg: linear-gradient(135deg, #312E81 0%, #115E59 100%);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', system-ui, -apple-system, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    body { padding-bottom: 84px; }
+    button, input, select { font-family: inherit; }
+    .hidden { display: none !important; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-shell);
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+      position: relative;
+    }
+
+    /* Header */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+    .hdr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .avatar-btn {
+      width: 38px; height: 38px; border-radius: 14px;
+      border: 2px solid var(--primary-soft);
+      background: var(--primary-soft);
+      font-size: 20px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+    .avatar-btn:active { transform: scale(0.92); }
+    .brand-title { font-size: 15px; font-weight: 700; color: var(--text-main); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Level switch */
+    .lvl-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .lvl-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lvl-btn.active-l1 {
+      background: var(--bg-card);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .lvl-btn.active-l2 {
+      background: var(--bg-card);
+      color: var(--teal);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Progress bar */
+    .prog-wrap { margin-top: 9px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; }
+    .prog-track { width: 100%; height: 8px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.35s ease; width: 0%; }
+    .prog-fill.teal { background: var(--teal); }
+
+    /* Main */
+    main { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .tab-view { display: flex; flex-direction: column; gap: 14px; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-title { font-size: 14px; font-weight: 700; margin: 0; color: var(--text-main); }
+    .card-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Hero card */
+    .hero {
+      background: var(--hero-bg);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(67, 56, 202, 0.22);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .hero-date { font-size: 11px; opacity: 0.85; }
+    .hero-title { font-size: 17px; font-weight: 700; margin: 3px 0 0; line-height: 1.3; }
+    .hero-count { text-align: right; flex-shrink: 0; }
+    .hero-count .big { font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .hero-count .lbl { font-size: 11px; opacity: 0.85; }
+    .hero-week-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wk-arrow {
+      width: 32px; height: 32px; border-radius: 10px; border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFF; font-size: 18px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .wk-arrow:disabled { opacity: 0.35; cursor: default; }
+    .wk-info { text-align: center; min-width: 0; flex: 1; }
+    .wk-info-top { font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .wk-pill { font-size: 10px; padding: 2px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.26); font-weight: 600; }
+    .wk-topic { font-size: 11px; opacity: 0.9; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-tip { font-size: 11px; opacity: 0.9; margin: 10px 0 0; line-height: 1.5; }
+
+    /* Focus Card */
+    .preset-row { display: flex; gap: 4px; }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .timer-num { font-size: 32px; font-weight: 700; color: var(--text-main); letter-spacing: 0.5px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: var(--rose);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .focus-goal-bar {
+      margin-top: 12px;
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .focus-goal-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 6px; }
+    .focus-mini-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
+    .focus-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 9px;
+    }
+
+    /* Slot rows */
+    .slot-list { display: flex; flex-direction: column; gap: 9px; }
+    .slot-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px; border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .slot-row:active { transform: scale(0.99); }
+    .slot-row.done { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .slot-chk {
+      width: 22px; height: 22px; border-radius: 8px; flex-shrink: 0; margin-top: 1px;
+      border: 1.5px solid var(--border); background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: #FFF;
+    }
+    .slot-row.done .slot-chk { background: var(--emerald); border-color: var(--emerald); }
+    .slot-body { flex: 1; min-width: 0; }
+    .slot-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .slot-time { font-size: 11px; font-weight: 700; color: var(--text-soft); }
+    .slot-dur { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-soft); }
+    .slot-title { font-size: 13px; font-weight: 700; margin-top: 3px; color: var(--text-main); }
+    .slot-row.done .slot-title { text-decoration: line-through; color: var(--text-muted); }
+    .slot-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Filters & badges */
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .map-filter {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .map-filter.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+
+    .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+    .b-study { background: var(--bg-soft); color: var(--text-soft); }
+    .b-rev { background: var(--emerald-soft); color: var(--emerald); }
+    .b-mock { background: var(--primary-soft); color: var(--primary); }
+    .b-active { background: var(--primary); color: #FFF; }
+
+    .week-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+    .week-card.is-rev { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .week-card.is-active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+    .week-card.is-done { opacity: 0.85; }
+    .flag-btn {
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-soft); cursor: pointer;
+    }
+    .flag-btn.flagged { background: var(--rose); border-color: var(--rose); color: #FFF; }
+    .done-btn {
+      font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); cursor: pointer;
+    }
+    .done-btn.is-done { background: var(--emerald); border-color: var(--emerald); color: #FFF; }
+
+    /* Inputs */
+    .inp {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+    .inp:focus { border-color: var(--primary); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    /* KPI tiles */
+    .kpi-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 19px; font-weight: 700; color: var(--text-main); }
+    .kpi-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Friend Duo card */
+    .duo-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Callout boxes */
+    .callout-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 18px;
+      padding: 13px;
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Bottom nav */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      z-index: 30;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      gap: 2px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 10px;
+      font-weight: 600;
+      gap: 2px;
+    }
+    .nav-btn .ico { font-size: 17px; line-height: 1.1; }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .badge-dot {
+      position: absolute;
+      top: 2px;
+      right: 10px;
+      background: var(--rose);
+      color: #FFF;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 99px;
+      line-height: 1.2;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 380px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .emoji-pick {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .em-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 20px; cursor: pointer;
+    }
+    .em-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .acct-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      cursor: pointer;
+    }
+    .acct-row.current { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #0F172A;
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 99px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      max-width: 90%;
+      text-align: center;
+      animation: popUp 0.2s ease-out;
+    }
+    html.dark .toast { background: #F1F5F9; color: #0F172A; }
+    @keyframes popUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Header -->
+    <header class="hdr">
+      <div class="hdr-top">
+        <div class="brand">
+          <button id="openAccountBtn" type="button" class="avatar-btn" title="खाता बदलें / नया खाता बनाएँ">📚</button>
+          <div style="min-width:0;">
+            <div class="brand-title" id="hdrUserName">REET साथी ट्रैकर</div>
+            <div class="brand-sub" id="hdrSub">ऑफ़लाइन · 5+3 माह प्लान</div>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button id="themeToggleBtn" type="button" class="icon-btn" title="डार्क / लाइट मोड">🌙</button>
+          <button id="openResetBtn" type="button" class="icon-btn" title="इस खाते का डेटा रीसेट">रीसेट</button>
+        </div>
+      </div>
+
+      <!-- Level Switcher -->
+      <div class="lvl-grid">
+        <button id="btnL1" type="button" class="lvl-btn">लेवल-1 (कक्षा 1–5)</button>
+        <button id="btnL2" type="button" class="lvl-btn">लेवल-2 गणित-विज्ञान</button>
+      </div>
+
+      <!-- Global Progress -->
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span id="progressLabel" style="font-weight:600;color:var(--text-soft);">L1 प्रगति (0/32 सप्ताह)</span>
+          <span id="progressPct" class="num" style="font-weight:700;color:var(--primary);">0%</span>
+        </div>
+        <div class="prog-track">
+          <div id="progressBar" class="prog-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1: TODAY -->
+      <section id="view-today" class="tab-view">
+        <div class="hero">
+          <div class="hero-top">
+            <div style="min-width:0;">
+              <div class="hero-date" id="todayDateText"></div>
+              <h2 class="hero-title" id="todayLevelTitle">लेवल-1 (8 घंटे दैनिक लक्ष्य)</h2>
+            </div>
+            <div class="hero-count">
+              <div class="big num" id="todaySlotsDone">0/6</div>
+              <div class="lbl">स्लॉट पूर्ण</div>
+            </div>
+          </div>
+
+          <div class="hero-week-box">
+            <button id="prevWeekBtn" type="button" class="wk-arrow" aria-label="पिछला सप्ताह">‹</button>
+            <div class="wk-info">
+              <div class="wk-info-top">
+                <span id="activeWeekLabel">सप्ताह 1 · जनवरी 2027</span>
+                <span id="activeWeekTypeBadge" class="wk-pill">पढ़ाई</span>
+              </div>
+              <div class="wk-topic" id="activeWeekTopicText"></div>
+            </div>
+            <button id="nextWeekBtn" type="button" class="wk-arrow" aria-label="अगला सप्ताह">›</button>
+          </div>
+
+          <p class="hero-tip" id="cuteMotivation">✨ छोटी-छोटी रोज़ की जीत ही टॉप रैंक बनाती है!</p>
+        </div>
+
+        <!-- Focus Goal & Timer -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h3 class="card-title">⏱️ फोकस टाइमर व गोल</h3>
+              <div class="card-sub">सेव किए गए सत्र चार्ट में जुड़ते हैं</div>
+            </div>
+            <div class="preset-row">
+              <button type="button" data-mins="50" class="preset-btn active">50 मि.</button>
+              <button type="button" data-mins="25" class="preset-btn">25 मि.</button>
+              <button type="button" data-mins="10" class="preset-btn">10 मि.</button>
+            </div>
+          </div>
+
+          <div class="timer-row">
+            <div class="timer-num num" id="timerDisplay">50:00</div>
+            <div style="display:flex;gap:6px;">
+              <button id="timerToggleBtn" type="button" class="btn-primary">शुरू करें</button>
+              <button id="timerResetBtn" type="button" class="btn-soft">रीसेट</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input id="focusNoteInp" type="text" class="inp" placeholder="विषय/नोट (उदा. राज. जलवायु / गणित)" />
+            <button id="saveFocusBtn" type="button" class="btn-teal" style="white-space:nowrap;">सेव करें</button>
+          </div>
+
+          <div class="focus-goal-bar">
+            <div class="focus-goal-head">
+              <span id="focusGoalStatus" style="font-weight:700;color:var(--text-main);">आज का फोकस: 0 / 240 मि.</span>
+              <button id="openFocusGoalBtn" type="button" style="border:none;background:none;color:var(--primary);font-size:11px;font-weight:700;cursor:pointer;">गोल बदलें</button>
+            </div>
+            <div class="prog-track">
+              <div id="focusGoalFill" class="prog-fill teal" style="width:0%;"></div>
+            </div>
+            <div id="focusHistoryList" class="focus-mini-list"></div>
+          </div>
+        </div>
+
+        <!-- Daily Synced Slots -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <h3 class="card-title" id="dailyHeading">आज की 8 घंटे समय-सारणी</h3>
+              <div class="card-sub" id="dailySubHeading">सप्ताह 1 के सिलेबस से सिंक</div>
+            </div>
+            <button id="clearTodayBtn" type="button" style="border:none;background:none;color:var(--primary);font-size:11px;font-weight:700;cursor:pointer;">नया दिन</button>
+          </div>
+          <div id="todaySlotsList" class="slot-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 8-MONTH MAP -->
+      <section id="view-map" class="tab-view hidden">
+        <div class="filter-row">
+          <button type="button" data-filter="all" class="map-filter active">सभी (32)</button>
+          <button type="button" data-filter="study" class="map-filter">पढ़ाई</button>
+          <button type="button" data-filter="revision" class="map-filter">रिवीज़न</button>
+          <button type="button" data-filter="mock" class="map-filter">मॉक टेस्ट</button>
+        </div>
+        <div id="roadmapList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+
+      <!-- TAB 3: BACKLOG -->
+      <section id="view-backlog" class="tab-view hidden">
+        <div class="callout-amber">
+          <div style="font-weight:700;margin-bottom:4px;">🧡 बैकलॉग कवर करने का 3-कदम नियम</div>
+          <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+            <li><strong>1–3 दिन छूटे:</strong> नया शेड्यूल न रोकें; रात स्लॉट 6 या रविवार में पूरा करें।</li>
+            <li><strong>1–2 सप्ताह छूटे:</strong> केवल वन-पेजर नोट्स (40%) + PYQ (60%) करें।</li>
+            <li><strong>रिवीज़न सप्ताह:</strong> कोई नया अध्याय नहीं—सिर्फ़ कमजोर हिस्सा लॉक करें।</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:8px;">नया छूटा टॉपिक जोड़ें</h3>
+          <div style="display:flex;gap:8px;">
+            <input id="backlogInput" type="text" class="inp" placeholder="उदा. राजस्थान की नदियाँ / बहुपद" />
+            <button id="addBacklogBtn" type="button" class="btn-teal" style="white-space:nowrap;">जोड़ें</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:4px;">पहले क्या कवर करें? (अंक-भार क्रम)</h3>
+          <p id="priorityText" style="margin:0;font-size:12px;color:var(--text-soft);line-height:1.5;"></p>
+        </div>
+
+        <div id="backlogList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+
+      <!-- TAB 4: MOCK SCORE -->
+      <section id="view-mock" class="tab-view hidden">
+        <div class="card">
+          <h3 class="card-title">🎯 RSSB OMR मॉक कैलकुलेटर (300 अंक)</h3>
+          <p class="card-sub" style="margin-bottom:10px;">सही: +2 · गलत: −0.67 (−1/3) · 15+ खाली गोले = अयोग्य</p>
+
+          <div class="grid-3">
+            <div>
+              <label for="inpCorrect" style="display:block;font-size:11px;font-weight:600;margin-bottom:4px;">सही प्रश्न</label>
+              <input id="inpCorrect" type="number" min="0" max="150" value="125" class="inp num" />
+            </div>
+            <div>
+              <label for="inpWrong" style="display:block;font-size:11px;font-weight:600;margin-bottom:4px;">गलत प्रश्न</label>
+              <input id="inpWrong" type="number" min="0" max="150" value="12" class="inp num" />
+            </div>
+            <div>
+              <label for="inpBlank" style="display:block;font-size:11px;font-weight:600;margin-bottom:4px;">खाली (बिना E)</label>
+              <input id="inpBlank" type="number" min="0" max="150" value="0" class="inp num" />
+            </div>
+          </div>
+
+          <p id="calcOptionE" class="num" style="font-size:11px;color:var(--text-muted);margin:8px 0 0;"></p>
+
+          <div style="margin-top:10px;">
+            <label for="inpWeakTopic" style="display:block;font-size:11px;font-weight:600;margin-bottom:4px;">मुख्य कमजोर अध्याय (वैकल्पिक)</label>
+            <input id="inpWeakTopic" type="text" class="inp" placeholder="उदा. ज्यामिति / RTE धाराएँ" />
+          </div>
+
+          <div style="margin-top:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="min-width:0;">
+              <div style="font-size:11px;color:var(--text-muted);">अनुमानित कुल अंक</div>
+              <div id="calcScore" class="num" style="font-size:24px;font-weight:700;color:var(--text-main);">242.00</div>
+              <div id="calcStatus" style="font-size:11px;font-weight:700;margin-top:2px;"></div>
+            </div>
+            <button id="saveMockBtn" type="button" class="btn-primary" style="flex-shrink:0;">लॉग में सेव करें</button>
+          </div>
+          <p id="cutoffHint" style="font-size:11px;color:var(--text-muted);margin:8px 0 0;"></p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 class="card-title">सेव किए गए मॉक टेस्ट</h3>
+            <span id="mockAvg" class="num" style="font-size:12px;font-weight:700;color:var(--teal);">औसत: —</span>
+          </div>
+          <div id="mockLogList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROGRESS CHART + DUO FRIENDS -->
+      <section id="view-chart" class="tab-view hidden">
+        <!-- KPIs -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">📊 पूरी प्रगति एक चार्ट में</h3>
+              <div class="card-sub" id="chartUserLabel">आपकी ऑफ़लाइन रिपोर्ट</div>
+            </div>
+            <button id="copyProgressBtn" type="button" class="btn-soft" style="padding:6px 10px;font-size:11px;">शेयर टेक्स्ट कॉपी</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="kpi-box">
+              <div class="kpi-val num" id="kpiWeeks">0 / 32</div>
+              <div class="kpi-lbl">पूर्ण सप्ताह</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val num" id="kpiFocus">0 मि.</div>
+              <div class="kpi-lbl">कुल फोकस समय</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val num" id="kpiMockAvg">—</div>
+              <div class="kpi-lbl">औसत मॉक स्कोर</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val num" id="kpiBacklog">0</div>
+              <div class="kpi-lbl">बचा बैकलॉग</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Completion SVG Bar Chart -->
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:2px;">8-माह साप्ताहिक प्रगति चार्ट</h3>
+          <div class="card-sub" style="margin-bottom:8px;">हर माह 4 सप्ताह में से कितने पूर्ण हुए</div>
+          <div id="monthlyChartBox"></div>
+        </div>
+
+        <!-- Mock Trend SVG Line Chart -->
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:2px;">मॉक स्कोर ग्राफ बनाम लक्ष्य (245+)</h3>
+          <div class="card-sub" style="margin-bottom:8px;">नीली/हरी लाइन: आपके मॉक · डैश लाइन: 2026 कट-ऑफ व 245 लक्ष्य</div>
+          <div id="mockChartBox"></div>
+        </div>
+
+        <!-- Duo Study Buddy -->
+        <div class="card">
+          <h3 class="card-title">🤝 दोस्त जोड़ें (Duo तुलना)</h3>
+          <div class="card-sub" style="margin-bottom:10px;">अपना इनवाइट कोड WhatsApp पर भेजें और दोस्त का कोड नीचे जोड़ें</div>
+
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <input id="myDuoCode" type="text" class="inp" readonly style="font-size:11px;" />
+            <button id="copyDuoBtn" type="button" class="btn-primary" style="white-space:nowrap;padding:8px 11px;">कॉपी</button>
+          </div>
+
+          <div style="display:flex;gap:6px;">
+            <input id="friendCodeInp" type="text" class="inp" placeholder="दोस्त का कोड यहाँ पेस्ट करें" style="font-size:12px;" />
+            <button id="addFriendBtn" type="button" class="btn-teal" style="white-space:nowrap;padding:8px 11px;">जोड़ें</button>
+          </div>
+
+          <div id="duoList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
+        </div>
+
+        <!-- Optional Live Internet Sync (Firebase) -->
+        <div class="card" id="cloudSyncCard" style="border-color:var(--primary-soft);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h3 class="card-title">☁️ लाइव ऑनलाइन सिंक (Firebase)</h3>
+              <div class="card-sub" id="cloudStatusText">ऑफ़लाइन मोड सक्रिय (firebase-config.js खाली है)</div>
+            </div>
+            <span id="cloudDot" style="width:10px;height:10px;border-radius:99px;background:var(--text-muted);flex-shrink:0;"></span>
+          </div>
+          <div id="cloudActions" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <button id="cloudLoginBtn" type="button" class="btn-primary hidden">Google से साइन इन करें</button>
+            <div id="cloudRoomBox" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
+              <div style="font-size:11px;color:var(--text-muted);" id="cloudUserInfo"></div>
+              <div style="display:flex;gap:6px;">
+                <input id="duoRoomInp" type="text" class="inp" placeholder="रूम कोड (उदा. REET-2027)" style="font-size:12px;" />
+                <button id="joinRoomBtn" type="button" class="btn-teal" style="white-space:nowrap;">सिंक करें</button>
+              </div>
+              <div id="cloudPartnerBox" style="font-size:12px;color:var(--text-main);"></div>
+              <button id="cloudLogoutBtn" type="button" class="btn-soft" style="font-size:11px;padding:6px 10px;">साइन आउट</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="tab-bar">
+      <button type="button" data-tab="today" class="nav-btn active">
+        <span class="ico">⏰</span><span>आज</span>
+      </button>
+      <button type="button" data-tab="map" class="nav-btn">
+        <span class="ico">🗺️</span><span>मैप</span>
+      </button>
+      <button type="button" data-tab="backlog" class="nav-btn">
+        <span class="ico">📌</span>
+        <span id="backlogBadge" class="badge-dot hidden">0</span>
+        <span>बैकलॉग</span>
+      </button>
+      <button type="button" data-tab="mock" class="nav-btn">
+        <span class="ico">🎯</span><span>मॉक</span>
+      </button>
+      <button type="button" data-tab="chart" class="nav-btn">
+        <span class="ico">📊</span><span>चार्ट/Duo</span>
+      </button>
+    </nav>
+
+    <!-- Login / Account Switcher Modal -->
+    <div id="accountModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:16px;font-weight:700;">👤 खाता व लॉगिन मेन्यू</h3>
+          <button id="closeAccountBtn" type="button" class="icon-btn" style="padding:4px 8px;">✕</button>
+        </div>
+        <p style="margin:0 0 10px;font-size:12px;color:var(--text-muted);line-height:1.45;">
+          हर नए यूज़र का पूरा डेटा अलग सुरक्षित रहता है। नया खाता बनाने पर पुरानी प्रगति बिल्कुल नहीं दिखेगी।
+        </p>
+
+        <div id="savedAccountsList" style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;"></div>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">✨ नया खाता बनाएँ (ताज़ा शुरुआत)</div>
+          <input id="newAcctName" type="text" class="inp" placeholder="आपका नाम (उदा. संगम / दीदी / राहुल)" />
+          <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">अपना अवतार चुनें:</div>
+          <div id="avatarPicker" class="emoji-pick"></div>
+          <button id="createAcctBtn" type="button" class="btn-primary" style="width:100%;margin-top:10px;">नया खाता बनाएँ और शुरू करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focus Goal Modal -->
+    <div id="focusGoalModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3 style="margin:0 0 6px;font-size:16px;font-weight:700;">⏱️ दैनिक फोकस गोल तय करें</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:var(--text-muted);">आप रोज़ कितने मिनट गहरा ध्यान (Focus Study) करना चाहते हैं?</p>
+        <input id="focusGoalInput" type="number" min="10" max="720" step="10" class="inp num" value="240" />
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+          <button id="cancelFocusGoalBtn" type="button" class="btn-soft">रद्द करें</button>
+          <button id="saveFocusGoalBtn" type="button" class="btn-primary">गोल सेव करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset Modal -->
+    <div id="resetModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3 style="margin:0 0 6px;font-size:16px;font-weight:700;">इस खाते की प्रगति रीसेट करें?</h3>
+        <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">
+          इससे केवल वर्तमान चुने हुए खाते (<strong id="resetAcctName"></strong>) के टिक-मार्क, बैकलॉग, फोकस सत्र और मॉक लॉग हटेंगे। बाकी खाते सुरक्षित रहेंगे।
+        </p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+          <button id="cancelResetBtn" type="button" class="btn-soft">रद्द करें</button>
+          <button id="confirmResetBtn" type="button" class="btn-danger">हाँ, रीसेट करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script>
+    const ROADMAP = [
+      {
+        w: 1, month: 'जनवरी 2027', type: 'study',
+        L1: 'राज. भौगोलिक स्वरूप, जलवायु · हिन्दी वर्ण/शब्द-भेद',
+        L2: 'वास्तविक संख्याएँ, घातांक · कोशिका व ऊतक',
+        slotsL1: [
+          ['राज. भौगोलिक स्वरूप व स्थिति', 'भौतिक प्रदेश · मानचित्र सहित (भाग 1)'],
+          ['राज. की जलवायु व ऋतुएँ', 'कोपेन/थॉर्नथ्वेट वर्गीकरण व वर्षा'],
+          ['हिन्दी: वर्ण विचार व शब्द-भेद', 'तत्सम-तद्भव, संज्ञा, सर्वनाम, विशेषण (भाग 3)'],
+          ['हिन्दी व्याकरण नियम अभ्यास', 'शॉर्ट नोट्स + उदाहरण लेखन'],
+          ['भूगोल मानचित्र दोहराव', 'भौतिक प्रदेश व जिलों की सीमाएँ'],
+          ['Active Recall + 35 PYQ (भूगोल + हिन्दी)', '5वाँ विकल्प (E) व अगले दिन की सूची']
+        ],
+        slotsL2: [
+          ['गणित: वास्तविक संख्याएँ व घातांक', 'मुख्य प्रमेय व 25–30 सवाल (भाग 3)'],
+          ['विज्ञान: कोशिका संरचना व कार्य', 'NCERT/RBSE कक्षा 6–10 आरेख सहित'],
+          ['गणित अभ्यास व शॉर्ट ट्रिक्स', 'घातांक नियम व परिमेय-अपरिमेय सवाल'],
+          ['विज्ञान: पादप व जंतु ऊतक', 'प्रकार, अंतर व वन-लाइनर नोट्स'],
+          ['सूत्र-कॉपी व आरेख दोहराव', 'घातांक सूत्र + कोशिकांग चार्ट'],
+          ['Active Recall + 35 PYQ (गणित + विज्ञान)', 'Error Notebook व अगले दिन की सूची']
+        ]
+      },
+      {
+        w: 2, month: 'जनवरी 2027', type: 'study',
+        L1: 'अपवाह तंत्र (नदियाँ, झीलें, बाँध) · हिन्दी संधि',
+        L2: 'वर्ग-घनमूल, बहुपद · तत्व, यौगिक व मिश्रण',
+        slotsL1: [
+          ['राज. का अपवाह तंत्र: प्रमुख नदियाँ', 'बंगाल की खाड़ी, अरब सागर व आंतरिक प्रवाह'],
+          ['झीलें, बाँध व नदी परियोजनाएँ', 'मानचित्र आधारित शॉर्ट नोट्स'],
+          ['हिन्दी: संधि (स्वर, व्यंजन, विसर्ग)', 'मुख्य नियम व अपवाद सूची'],
+          ['संधि-विच्छेद व पहचान अभ्यास', 'पूर्व परीक्षा प्रश्न पत्र अभ्यास'],
+          ['सप्ताह 1+2 भूगोल लिंक रिवीज़न', 'नदियाँ, जलवायु व भौतिक प्रदेश'],
+          ['Active Recall + 35 PYQ (नदियाँ + संधि)', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['गणित: वर्ग-वर्गमूल व घन-घनमूल', 'अभाज्य गुणनखंड व तेज़ गणना ट्रिक्स'],
+          ['विज्ञान: तत्व, यौगिक व मिश्रण', 'पृथक्करण विधियाँ व NCERT उदाहरण'],
+          ['गणित: बहुपद (मूल व शून्यक)', 'शून्यकों का योग-गुणनफल सवाल'],
+          ['विज्ञान: अणु, परमाणु व प्रतीक', 'द्रव्यमान संरक्षण व स्थिर अनुपात'],
+          ['सूत्र-कॉपी + सप्ताह 1 दोहराव', 'कोशिका/ऊतक व घातांक नियम'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 3, month: 'जनवरी 2027', type: 'study',
+        L1: 'हिन्दी समास · मनोविज्ञान: अर्थ व बाल विकास आधार',
+        L2: 'शेषफल प्रमेय, गुणनखंड · राज. भौगोलिक स्वरूप व जलवायु',
+        slotsL1: [
+          ['हिन्दी: समास (सभी 6 भेद)', 'विग्रह पहचान व उदाहरण तुलना'],
+          ['शैक्षिक मनोविज्ञान: अर्थ, क्षेत्र व कार्य', 'भाग 5 (20 अंक) की नींव'],
+          ['बाल विकास के आधार व सिद्धांत', 'शारीरिक, मानसिक व संवेगात्मक विकास'],
+          ['वंशानुक्रम बनाम वातावरण', 'विकास को प्रभावित करने वाले कारक'],
+          ['संधि + समास मिश्रित अभ्यास', 'हिन्दी व्याकरण लॉक करें'],
+          ['Active Recall + 35 PYQ (समास + मनोविज्ञान)', 'मिनी-रिवीज़न A की तैयारी सूची']
+        ],
+        slotsL2: [
+          ['गणित: शेषफल प्रमेय व गुणनखंड', 'बीजगणितीय सर्वसमिकाएँ व सवाल'],
+          ['राज. भौगोलिक स्वरूप व स्थिति', 'भौतिक प्रदेश व मानचित्र (भाग 1)'],
+          ['गणित: गुणनखंड कठिन सवाल', '20–25 समयबद्ध प्रश्न'],
+          ['राज. की जलवायु व ऋतुएँ', 'कोपेन वर्गीकरण व वर्षा वितरण'],
+          ['विज्ञान सप्ताह 1+2 त्वरित दोहराव', 'तत्व-यौगिक व कोशिका आरेख'],
+          ['Active Recall + 35 PYQ', 'मिनी-रिवीज़न A की सूची बनाएँ']
+        ]
+      },
+      {
+        w: 4, month: 'जनवरी 2027', type: 'revision',
+        L1: 'मिनी-रिवीज़न A (28–31 जन.): माह 1 दोहराव + 100-प्रश्न टेस्ट',
+        L2: 'मिनी-रिवीज़न A (28–31 जन.): माह 1 दोहराव + 100-प्रश्न टेस्ट',
+        slotsL1: [
+          ['माह 1 भूगोल पूर्ण दोहराव', 'भौतिक स्वरूप, जलवायु, नदियाँ-झीलें'],
+          ['हिन्दी व्याकरण पूर्ण दोहराव', 'वर्ण/शब्द-भेद, संधि व समास'],
+          ['मनोविज्ञान व बाल विकास दोहराव', 'शॉर्ट नोट्स व परिभाषाएँ'],
+          ['100-प्रश्न मिनी OMR टेस्ट', '5वें विकल्प (E) सहित टाइमर अभ्यास'],
+          ['टेस्ट विश्लेषण व Error Notebook', 'गलत प्रश्नों का कारण लिखें'],
+          ['बैकलॉग रेस्क्यू व माह 2 योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ],
+        slotsL2: [
+          ['गणित माह 1 सूत्र व सवाल दोहराव', 'वास्तविक संख्या, घातांक, बहुपद, गुणनखंड'],
+          ['विज्ञान माह 1 पूर्ण दोहराव', 'कोशिका, ऊतक, तत्व-यौगिक-मिश्रण'],
+          ['राज. भूगोल व जलवायु दोहराव', 'मानचित्र व मुख्य आँकड़े'],
+          ['100-प्रश्न मिनी OMR टेस्ट', '5वें विकल्प (E) सहित टाइमर अभ्यास'],
+          ['टेस्ट विश्लेषण व Error Notebook', 'गणित गणना त्रुटियाँ सुधारें'],
+          ['बैकलॉग रेस्क्यू व माह 2 योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ]
+      },
+      {
+        w: 5, month: 'फरवरी 2027', type: 'study',
+        L1: 'वन-संपदा, वन्यजीव, मृदा · हिन्दी वाक्य व मुहावरे',
+        L2: 'रैखिक व द्विघात समीकरण · रासायनिक अभिक्रियाएँ',
+        slotsL1: [
+          ['राज. वन-संपदा व वन्यजीव अभयारण्य', 'राष्ट्रीय उद्यान व संरक्षण क्षेत्र'],
+          ['राज. की मृदा व अपरदन समस्याएँ', 'मृदा प्रकार मानचित्र सहित'],
+          ['हिन्दी: वाक्य रचना, पदबंध व विराम चिह्न', 'भाग 3 व्याकरण अभ्यास'],
+          ['मुहावरे व लोकोक्तियाँ', 'दैनिक 30–40 उदाहरण याद करें'],
+          ['अभयारण्य मानचित्र दोहराव', 'जिलेवार मिलान तालिका'],
+          ['Active Recall + 35 PYQ', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['गणित: रैखिक समीकरण (दो चर)', 'विलोपन व प्रतिस्थापन विधि सवाल'],
+          ['विज्ञान: रासायनिक अभिक्रियाएँ व समीकरण', 'संयोजन, वियोजन, विस्थापन, रेडॉक्स'],
+          ['गणित: द्विघात समीकरण', 'विविक्तकर व मूलों की प्रकृति'],
+          ['संतुलित समीकरण अभ्यास', 'NCERT कक्षा 10 उदाहरण'],
+          ['पिछले माह के गणित सूत्र दोहराव', '15 मि. त्वरित फ्लैश रिवीज़न'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 6, month: 'फरवरी 2027', type: 'study',
+        L1: 'कृषि, जनसंख्या, खनिज, ऊर्जा · English Grammar',
+        L2: 'प्रतिशत, लाभ-हानि, ब्याज · अम्ल-क्षार-लवण (pH)',
+        slotsL1: [
+          ['राज. कृषि व प्रमुख फसलें', 'खरीफ, रबी, जायद व आँकड़े'],
+          ['जनसंख्या, खनिज व ऊर्जा संसाधन', 'प्रमुख उत्पादन क्षेत्र मानचित्र'],
+          ['English Grammar: Parts of Speech & Tenses', 'भाग 3 (10 अंक) मूल नियम'],
+          ['English: Articles, Prepositions & Voice', 'नियम + 20 वाक्य अभ्यास'],
+          ['खनिज व ऊर्जा क्षेत्र तालिका दोहराव', 'आँकड़े व स्थान मिलान'],
+          ['Active Recall + 35 PYQ', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['गणित: प्रतिशत व लाभ-हानि', 'बट्टा, क्रय-विक्रय मूल सूत्र व ट्रिक्स'],
+          ['विज्ञान: अम्ल, क्षार व लवण', 'pH पैमाना व दैनिक जीवन उपयोग'],
+          ['गणित: साधारण व चक्रवृद्धि ब्याज', 'समयबद्ध 25 सवाल अभ्यास'],
+          ['लवण व प्रमुख रासायनिक सूत्र', 'बेकिंग सोडा, जिप्सम, पीओपी आदि'],
+          ['रासायनिक अभिक्रियाएँ त्वरित दोहराव', 'सप्ताह 5 लिंक रिवीज़न'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 7, month: 'फरवरी 2027', type: 'study',
+        L1: 'One Word Substitution · परिवहन एवं पर्यटन स्थल',
+        L2: 'अपवाह तंत्र, वन, मृदा, कृषि · विज्ञान उदाहरण अभ्यास',
+        slotsL1: [
+          ['राज. परिवहन व प्रमुख सड़क/रेल मार्ग', 'राष्ट्रीय राजमार्ग व पर्यटन स्थल'],
+          ['प्रमुख पर्यटन सर्किट व स्थल', 'जिलेवार सूची व मानचित्र'],
+          ['English: One Word Substitution', 'उच्च आवृत्ति वाले 50 शब्द'],
+          ['English: Synonyms, Antonyms & Idioms', 'छोटे कार्ड बनाकर दोहराव'],
+          ['फरवरी भूगोल आँकड़े दोहराव', 'कृषि, खनिज, जनसंख्या व परिवहन'],
+          ['Active Recall + 35 PYQ', 'मिनी-रिवीज़न B की तैयारी सूची']
+        ],
+        slotsL2: [
+          ['राज. अपवाह तंत्र (नदियाँ व झीलें)', 'भाग 1 भूगोल मानचित्र सहित'],
+          ['वन-संपदा, वन्यजीव व मृदा', 'राष्ट्रीय उद्यान व मृदा प्रकार'],
+          ['राज. कृषि, खनिज व ऊर्जा (सारांश)', 'महत्वपूर्ण आँकड़े व क्षेत्र'],
+          ['विज्ञान उदाहरण अभ्यास', 'अभिक्रियाएँ व अम्ल-क्षार-लवण PYQ'],
+          ['गणित व्यावसायिक सूत्र दोहराव', 'प्रतिशत, लाभ-हानि व ब्याज'],
+          ['Active Recall + 35 PYQ', 'मिनी-रिवीज़न B की तैयारी सूची']
+        ]
+      },
+      {
+        w: 8, month: 'फरवरी 2027', type: 'revision',
+        L1: 'मिनी-रिवीज़न B (25–28 फर.): माह 1+2 संयुक्त दोहराव',
+        L2: 'मिनी-रिवीज़न B (25–28 फर.): माह 1+2 संयुक्त दोहराव',
+        slotsL1: [
+          ['भूगोल पूर्ण दोहराव (माह 1+2)', 'भौतिक प्रदेश से परिवहन-पर्यटन तक'],
+          ['हिन्दी + English व्याकरण दोहराव', 'संधि, समास, वाक्य, मुहावरे व Grammar'],
+          ['मनोविज्ञान मूल बिंदु दोहराव', 'बाल विकास आधार व सिद्धांत'],
+          ['120-प्रश्न संयुक्त OMR टेस्ट', '5वें विकल्प (E) सहित टाइमर अभ्यास'],
+          ['Error Notebook व मानचित्र सुधार', 'बार-बार गलत होने वाले तथ्य'],
+          ['बैकलॉग रेस्क्यू व माह 3 योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ],
+        slotsL2: [
+          ['गणित माह 1+2 सूत्र व सवाल दोहराव', 'संख्या से ब्याज तक सभी अध्याय'],
+          ['विज्ञान माह 1+2 पूर्ण दोहराव', 'कोशिका, पदार्थ, अभिक्रिया व अम्ल-क्षार'],
+          ['राज. भूगोल पूर्ण दोहराव', 'मानचित्र व मुख्य स्थान'],
+          ['120-प्रश्न संयुक्त OMR टेस्ट', '5वें विकल्प (E) सहित टाइमर अभ्यास'],
+          ['Error Notebook व त्रुटि विश्लेषण', 'अवधारणा vs गणना त्रुटि अलग करें'],
+          ['बैकलॉग रेस्क्यू व माह 3 योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ]
+      },
+      {
+        w: 9, month: 'मार्च 2027', type: 'study',
+        L1: 'प्राचीन सभ्यताएँ, प्रमुख राजवंश व प्रशासनिक व्यवस्था',
+        L2: 'अनुपात-समानुपात · रेखाएँ-कोण · जैव प्रक्रम',
+        slotsL1: [
+          ['राज. की प्राचीन सभ्यताएँ', 'कालीबंगा, आहड़, गणेश्वर, बैराठ'],
+          ['प्रमुख राजवंश व शासक', 'मेवाड़, मारवाड़, आमेर व चौहान'],
+          ['प्रशासनिक व राजस्व व्यवस्था', 'मुगल-राजपूत संबंध व शब्दावली'],
+          ['ऐतिहासिक तिथियाँ व युद्ध तालिका', 'कालक्रम फ्लोचार्ट बनाएँ'],
+          ['प्रमुख शिलालेख व स्रोत दोहराव', 'परीक्षा में पूछे गए तथ्य'],
+          ['Active Recall + 35 PYQ (इतिहास)', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['गणित: अनुपात, समानुपात व साझा', 'मिश्रण व समयबद्ध सवाल'],
+          ['गणित: रेखाएँ व कोण', 'समांतर रेखाएँ व तिर्यक छेदी कोण'],
+          ['विज्ञान: जैव प्रक्रम (पोषण व श्वसन)', 'मनुष्य व पौधों में क्रियाविधि'],
+          ['विज्ञान मुख्य आरेख अभ्यास', 'पाचन तंत्र व श्वसन तंत्र'],
+          ['गणित ज्यामिति प्रमेय नोट्स', 'कोण गुणधर्म तालिका'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 10, month: 'मार्च 2027', type: 'study',
+        L1: '1857 क्रांति, किसान-जनजाति आंदोलन, प्रजामंडल, एकीकरण',
+        L2: 'त्रिभुज समरूपता/सर्वांगसमता, चतुर्भुज · परिवहन/उत्सर्जन',
+        slotsL1: [
+          ['1857 की क्रांति (राजस्थान)', 'छावनियाँ, विद्रोही नेता व कारण'],
+          ['किसान व जनजाति आंदोलन', 'बिजौलिया, बेंगू, एकी व भगत आंदोलन'],
+          ['प्रजामंडल आंदोलन व प्रमुख नेता', 'वर्ष व संस्थापक सूची'],
+          ['राजस्थान का एकीकरण (7 चरण)', 'तिथियाँ, राजप्रमुख व राजधानी'],
+          ['इतिहास कालक्रम त्वरित दोहराव', '1857 से 1956 तक टाइमलाइन'],
+          ['Active Recall + 35 PYQ (आधुनिक इतिहास)', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['गणित: त्रिभुज समरूपता व सर्वांगसमता', 'SSS, SAS, ASA, AA प्रमेय'],
+          ['गणित: चतुर्भुज व उनके गुणधर्म', 'समान्तर, समचतुर्भुज व समलंब'],
+          ['विज्ञान: परिवहन तंत्र (हृदय व रक्त)', 'रक्त समूह, लसीका व जाइलम-फ्लोएम'],
+          ['विज्ञान: उत्सर्जन तंत्र', 'नेफ्रॉन संरचना व कार्य'],
+          ['ज्यामिति प्रमेय अभ्यास', '15–20 चित्र आधारित सवाल'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 11, month: 'मार्च 2027', type: 'study',
+        L1: 'विद्यालय गणित (संख्याएँ, भिन्न, प्रतिशत, लाभ-हानि, ब्याज)',
+        L2: 'सभ्यताएँ, राजवंश, 1857 क्रांति · नियंत्रण व समन्वय',
+        slotsL1: [
+          ['गणित: संख्याएँ, भिन्न व दशमलव', 'अभाज्य, HCF-LCM व सरल समीकरण'],
+          ['गणित: प्रतिशत व लाभ-हानि', 'मूल सूत्र व 20 सवाल अभ्यास'],
+          ['गणित: साधारण ब्याज व एकिक नियम', 'दैनिक जीवन आधारित प्रश्न'],
+          ['इतिहास सप्ताह 9+10 त्वरित दोहराव', 'सभ्यताएँ, राजवंश व एकीकरण'],
+          ['गणित सूत्र-कॉपी अपडेट', 'छोटे नोट्स बनाएँ'],
+          ['Active Recall + 35 PYQ', 'मेगा रिवीज़न C की तैयारी सूची']
+        ],
+        slotsL2: [
+          ['राज. की प्राचीन सभ्यताएँ व राजवंश', 'भाग 1 इतिहास मुख्य बिंदु'],
+          ['1857 की क्रांति व एकीकरण (7 चरण)', 'तिथियाँ व प्रमुख नेता'],
+          ['विज्ञान: नियंत्रण व समन्वय', 'तंत्रिका तंत्र, मस्तिष्क व हार्मोन'],
+          ['पादप हार्मोन व प्रतिवर्ती क्रिया', 'तालिका बनाकर याद करें'],
+          ['ज्यामिति व जैव प्रक्रम दोहराव', 'सप्ताह 9+10 लिंक रिवीज़न'],
+          ['Active Recall + 35 PYQ', 'मेगा रिवीज़न C की तैयारी सूची']
+        ]
+      },
+      {
+        w: 12, month: 'मार्च 2027', type: 'revision',
+        L1: 'मिड-टर्म मेगा रिवीज़न C: आधा सिलेबस + हाफ OMR टेस्ट',
+        L2: 'मिड-टर्म मेगा रिवीज़न C: आधा सिलेबस + हाफ OMR टेस्ट',
+        slotsL1: [
+          ['राज. भूगोल पूर्ण दोहराव', 'आधा सिलेबस लॉक (भाग 1 भूगोल)'],
+          ['राज. इतिहास पूर्ण दोहराव', 'सभ्यताएँ से एकीकरण तक'],
+          ['हिन्दी, English, गणित व मनोविज्ञान', 'अब तक पढ़े सभी अध्याय'],
+          ['150-प्रश्न हाफ-सिलेबस OMR टेस्ट', 'पूरे 2 घंटे 30 मि. + 10 मि. नियम'],
+          ['विस्तृत टेस्ट विश्लेषण', 'कट-ऑफ और कमजोर खंड पहचानें'],
+          ['बैकलॉग रेस्क्यू व अप्रैल योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ],
+        slotsL2: [
+          ['गणित (अंकगणित + बीजगणित + ज्यामिति)', 'सूत्र-कॉपी व कठिन सवाल दोहराव'],
+          ['विज्ञान (भौतिक आधार + रसायन + जीव)', 'NCERT कक्षा 6–10 मुख्य तथ्य'],
+          ['राज. भूगोल व इतिहास दोहराव', 'मानचित्र व समय-रेखा'],
+          ['150-प्रश्न हाफ-सिलेबस OMR टेस्ट', 'पूरे 2 घंटे 30 मि. + 10 मि. नियम'],
+          ['विस्तृत टेस्ट विश्लेषण', 'गलत प्रश्नों की Error Log भरें'],
+          ['बैकलॉग रेस्क्यू व अप्रैल योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ]
+      },
+      {
+        w: 13, month: 'अप्रैल 2027', type: 'study',
+        L1: 'स्थापत्य (किले, स्मारक, बावड़ी), मेले, त्योहार, लोककला',
+        L2: 'वृत्त, बहुभुज, क्षेत्रफल-आयतन · कार्बन व यौगिक',
+        slotsL1: [
+          ['राज. के प्रमुख किले व दुर्ग', 'श्रेणी, स्थान व निर्माणकर्ता'],
+          ['स्मारक, महल, हवेलियाँ व बावड़ियाँ', 'मानचित्र सहित याद करें'],
+          ['प्रमुख मेले व त्योहार', 'हिन्दी माह व तिथि के अनुसार तालिका'],
+          ['लोककला, हस्तशिल्प व चित्रकला शैलियाँ', 'मेवाड़, मारवाड़, हाड़ौती, ढूंढाड़'],
+          ['स्थापत्य व चित्रकला तुलनात्मक चार्ट', 'शॉर्ट नोट्स दोहराव'],
+          ['Active Recall + 35 PYQ (कला-संस्कृति)', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['गणित: वृत्त व बहुभुज', 'जीवा, स्पर्श रेखा व अंतःकोण सूत्र'],
+          ['गणित: क्षेत्रफल, परिमाप व आयतन', 'घन, घनाभ, बेलन, शंकु, गोला'],
+          ['विज्ञान: कार्बन व उसके यौगिक', 'सहसंयोजी बंध, समजातीय श्रेणी'],
+          ['प्रकार्यात्मक समूह व नामकरण', 'साबुन, अपमार्जक व एथेनॉल'],
+          ['क्षेत्रमिति सूत्र-कॉपी अभ्यास', '20 गणना आधारित सवाल'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 14, month: 'अप्रैल 2027', type: 'study',
+        L1: 'लोकनृत्य, संगीत, संत-लोकदेवता, बोलियाँ व साहित्य',
+        L2: 'सांख्यिकी · बल व गति, विद्युत धारा, ओम नियम',
+        slotsL1: [
+          ['राज. के लोकनृत्य व लोकनाट्य', 'क्षेत्रीय, जनजातीय व व्यावसायिक'],
+          ['लोकसंगीत व वाद्य यंत्र', 'तत्, सुषिर, अवनद्ध व घन वाद्य'],
+          ['संत, संप्रदाय व लोकदेवता-देवियाँ', 'प्रमुख स्थल व मेले'],
+          ['राजस्थानी बोलियाँ व प्रमुख साहित्यकार', 'ग्रंथ व लेखक मिलान सूची'],
+          ['संस्कृति सप्ताह 13+14 दोहराव', 'तिथियाँ, स्थल व नाम'],
+          ['Active Recall + 35 PYQ', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['गणित: सांख्यिकी (माध्य, माध्यिका, बहुलक)', 'बारंबारता व आंकड़े विश्लेषण'],
+          ['विज्ञान: बल, गति व न्यूटन के नियम', 'त्वरण, संवेग व ग्राफ सवाल'],
+          ['विज्ञान: विद्युत धारा व ओम का नियम', 'प्रतिरोध, श्रेणी-समांतर क्रम'],
+          ['विद्युत शक्ति व ऊष्मीय प्रभाव', 'संख्यात्मक प्रश्न अभ्यास'],
+          ['भौतिकी सूत्र तालिका दोहराव', 'मात्रक व विमाएँ याद करें'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 15, month: 'अप्रैल 2027', type: 'study',
+        L1: 'सामान्य विज्ञान व सामाजिक अध्ययन (SST) मुख्य अध्याय',
+        L2: 'प्रकाश, सूक्ष्म जीव व रोग · किसान आंदोलन व स्थापत्य',
+        slotsL1: [
+          ['सामान्य विज्ञान: मानव रोग व पोषण', 'भाग 3 विज्ञान (10 अंक)'],
+          ['भौतिक-रासायनिक परिवर्तन, प्रकाश व ध्वनि', 'RBSE/NCERT मूल तथ्य'],
+          ['सामाजिक अध्ययन: राजस्थान परिचय व संविधान', 'भाग 3 SST (10 अंक)'],
+          ['मौलिक अधिकार व पंचायती राज', 'महत्वपूर्ण अनुच्छेद सारांश'],
+          ['अप्रैल कला-संस्कृति त्वरित दोहराव', 'किले, मेले व लोकदेवता'],
+          ['Active Recall + 35 PYQ', 'मिनी-रिवीज़न D की तैयारी सूची']
+        ],
+        slotsL2: [
+          ['विज्ञान: प्रकाश (परावर्तन व अपवर्तन)', 'दर्पण, लेंस सूत्र व मानव नेत्र'],
+          ['विज्ञान: सूक्ष्म जीव व मानव रोग', 'जीवाणु, विषाणु, कवक व प्रोटोजोआ'],
+          ['राज. किसान व जनजाति आंदोलन', 'प्रजामंडल सहित भाग 1 इतिहास'],
+          ['स्थापत्य, मेले, त्योहार व लोककला', 'महत्वपूर्ण दुर्ग व चित्र शैलियाँ'],
+          ['प्रकाश किरण आरेख व रोग तालिका', 'शॉर्ट नोट्स दोहराव'],
+          ['Active Recall + 35 PYQ', 'मिनी-रिवीज़न D की तैयारी सूची']
+        ]
+      },
+      {
+        w: 16, month: 'अप्रैल 2027', type: 'revision',
+        L1: 'मिनी-रिवीज़न D (27–30 अप्रै.): कला-संस्कृति व मानचित्र',
+        L2: 'मिनी-रिवीज़न D (27–30 अप्रै.): सूत्र-कॉपी व विज्ञान नियम',
+        slotsL1: [
+          ['स्थापत्य, मेले व त्योहार दोहराव', 'किले, हवेलियाँ, चित्रकला'],
+          ['लोकनृत्य, संगीत, संत व साहित्य', 'वाद्य यंत्र व बोलियाँ'],
+          ['सामान्य विज्ञान व SST दोहराव', 'भाग 3 पूर्ण लॉक करें'],
+          ['120-प्रश्न मिनी OMR टेस्ट', '5वें विकल्प (E) सहित टाइमर अभ्यास'],
+          ['टेस्ट विश्लेषण व Error Notebook', 'तथ्यात्मक भूलें सुधारें'],
+          ['बैकलॉग रेस्क्यू व मई योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ],
+        slotsL2: [
+          ['गणित पूर्ण सूत्र-कॉपी दोहराव', 'वृत्त, क्षेत्रमिति व सांख्यिकी सहित'],
+          ['विज्ञान नियम व आरेख दोहराव', 'कार्बन, बल-गति, विद्युत, प्रकाश, रोग'],
+          ['राज. इतिहास व स्थापत्य दोहराव', 'आंदोलन व प्रमुख किले'],
+          ['120-प्रश्न मिनी OMR टेस्ट', '5वें विकल्प (E) सहित टाइमर अभ्यास'],
+          ['टेस्ट विश्लेषण व Error Notebook', 'भौतिकी संख्यात्मक त्रुटियाँ सुधारें'],
+          ['बैकलॉग रेस्क्यू व मई योजना', 'कोई नया अध्याय नहीं पढ़ें']
+        ]
+      },
+      {
+        w: 17, month: 'मई 2027', type: 'study',
+        L1: 'राज. GK, फ्लैगशिप योजनाएँ, शैक्षिक परिदृश्य, NEP 2020',
+        L2: 'राज. GK, शैक्षिक परिदृश्य, बोलियाँ व साहित्यकार',
+        slotsL1: [
+          ['राज. सामान्य ज्ञान व प्रतीक चिह्न', 'प्रमुख संस्थान, अनुसंधान व खिलाड़ी (भाग 2)'],
+          ['राजस्थान की फ्लैगशिप योजनाएँ', 'उद्देश्य, वर्ष व लाभार्थी वर्ग'],
+          ['शैक्षिक परिदृश्य व शिक्षण अधिगम नवाचार', 'दीक्षा, स्माइल, निष्ठा आदि'],
+          ['राष्ट्रीय शिक्षा नीति (NEP) 2020', 'मुख्य प्रावधान व संरचना (5+3+3+4)'],
+          ['राज. समसामयिक घटनाएँ', 'नवीनतम पुरस्कार व अभियान'],
+          ['Active Recall + 35 PYQ (भाग 2)', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['राज. GK व प्रतीक चिह्न', 'भाग 2 (50 अंक) के मुख्य तथ्य'],
+          ['फ्लैगशिप योजनाएँ व समसामयिकी', 'योजनाओं का वर्ष व विभाग'],
+          ['शैक्षिक परिदृश्य व NEP 2020', 'शिक्षण नवाचार व मुख्य धाराएँ'],
+          ['राजस्थानी बोलियाँ व प्रमुख साहित्यकार', 'भाग 1 शेष साहित्य लॉक करें'],
+          ['लोकनृत्य, संगीत व लोकदेवता (सारांश)', 'भाग 1 कला-संस्कृति पूर्ण करें'],
+          ['Active Recall + 35 PYQ', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 18, month: 'मई 2027', type: 'study',
+        L1: 'RTE 2009/2011 · पाँचों विषयों की शिक्षण विधियाँ (40)',
+        L2: 'RTE 2009/2011 · गणित-विज्ञान शिक्षण विधियाँ (20)',
+        slotsL1: [
+          ['RTE अधिनियम 2009 (प्रमुख धाराएँ)', 'धारा 12, 17, 21, 24, 28, 30 आदि'],
+          ['राजस्थान RTE नियम 2011', 'प्रमुख प्रावधान व अंतर तालिका'],
+          ['हिन्दी व English शिक्षण विधियाँ', 'तुलनात्मक चार्ट (16 अंक)'],
+          ['गणित, विज्ञान व SST शिक्षण विधियाँ', 'आगमन, निगमन, प्रोजेक्ट आदि (24 अंक)'],
+          ['शिक्षण विधियाँ तुलनात्मक दोहराव', 'प्रवर्तक व मुख्य विशेषताएँ'],
+          ['Active Recall + 35 PYQ (RTE + विधियाँ)', '5वाँ विकल्प (E) अभ्यास']
+        ],
+        slotsL2: [
+          ['RTE अधिनियम 2009 (प्रमुख धाराएँ)', 'धाराएँ व समय-सीमा तालिका'],
+          ['राजस्थान RTE नियम 2011', 'निःशुल्क प्रवेश व मान्यता नियम'],
+          ['गणित शिक्षण विधियाँ (भाग 4)', 'विश्लेषण, संश्लेषण, आगमन, निगमन'],
+          ['विज्ञान शिक्षण विधियाँ (भाग 4)', 'प्रयोगशाला, अन्वेषण व निदानात्मक'],
+          ['निदानात्मक व उपचारात्मक शिक्षण', 'दोनों विषयों का एकीकृत चार्ट'],
+          ['Active Recall + 35 PYQ (RTE + विधियाँ)', 'Error Notebook अपडेट करें']
+        ]
+      },
+      {
+        w: 19, month: 'मई 2027', type: 'study',
+        L1: 'मनोविज्ञान शेष + ICT (10) · 100% सिलेबस पूर्ण',
+        L2: 'मनोविज्ञान (20) + ICT (10) · 100% सिलेबस पूर्ण',
+        slotsL1: [
+          ['अधिगम के सिद्धांत व अभिप्रेरणा', 'पावलोव, स्किनर, थॉर्नडाइक, कोहलर'],
+          ['व्यक्तित्व, बुद्धि व समायोजन', 'प्रकार, सिद्धांत व परीक्षण'],
+          ['सूचना प्रौद्योगिकी (ICT — 10 अंक)', 'आधार, टूल्स, अनुप्रयोग व सामाजिक प्रभाव'],
+          ['मनोविज्ञान प्रमुख परिभाषाएँ सूची', 'अंतिम शॉर्ट नोट्स तैयार करें'],
+          ['अधूरे छोटे अध्याय लॉक करें', '100% सिलेबस समाप्ति जाँच'],
+          ['Active Recall + 35 PYQ (मनोविज्ञान + ICT)', 'पूर्ण रिवीज़न-1 की तैयारी']
+        ],
+        slotsL2: [
+          ['मनोविज्ञान: बाल विकास व अधिगम', 'भाग 5 (20 अंक) मुख्य सिद्धांत'],
+          ['व्यक्तित्व, बुद्धि व समायोजन', 'परीक्षण व प्रमुख मनोवैज्ञानिक'],
+          ['सूचना प्रौद्योगिकी (ICT — 10 अंक)', 'टूल्स, अनुप्रयोग व साइबर सुरक्षा'],
+          ['मनोविज्ञान + ICT शॉर्ट नोट्स', 'वन-पेजर सारांश तैयार करें'],
+          ['शेष छोटे विषय लॉक करें', '100% सिलेबस समाप्ति जाँच'],
+          ['Active Recall + 35 PYQ (मनोविज्ञान + ICT)', 'पूर्ण रिवीज़न-1 की तैयारी']
+        ]
+      },
+      {
+        w: 20, month: 'मई 2027', type: 'revision',
+        L1: 'पूर्ण रिवीज़न-1 (25–31 मई): 100% लॉक + फुल OMR टेस्ट',
+        L2: 'पूर्ण रिवीज़न-1 (25–31 मई): 100% लॉक + फुल OMR टेस्ट',
+        slotsL1: [
+          ['भाग 1: भूगोल, इतिहास व कला-संस्कृति', 'मानचित्र व मुख्य तालिकाएँ दोहराव'],
+          ['भाग 2: राज. GK, परिदृश्य व RTE', 'धाराएँ व योजनाएँ दोहराव'],
+          ['भाग 3+4: विषय व शिक्षण विधियाँ', 'व्याकरण, सूत्र व तुलनात्मक चार्ट'],
+          ['भाग 5+6: मनोविज्ञान व ICT', 'सिद्धांत व ICT शब्दावली'],
+          ['पहला फुल 150-प्रश्न OMR मॉक टेस्ट', 'पूरे 2 घंटे 30 मि. + 10 मि. नियम'],
+          ['मॉक विश्लेषण व जून योजना', 'स्कोर को मॉक टैब में सेव करें']
+        ],
+        slotsL2: [
+          ['भाग 3: गणित पूर्ण सूत्र व नियम', 'अंकगणित, बीजगणित, ज्यामिति, सांख्यिकी'],
+          ['भाग 3: विज्ञान NCERT पूर्ण दोहराव', 'भौतिक, रसायन व जीव विज्ञान'],
+          ['भाग 1+2: राज. GK व RTE', 'मानचित्र, इतिहास, योजनाएँ व धाराएँ'],
+          ['भाग 4+5+6: विधियाँ, मनोविज्ञान व ICT', 'वन-पेजर नोट्स दोहराव'],
+          ['पहला फुल 150-प्रश्न OMR मॉक टेस्ट', 'पूरे 2 घंटे 30 मि. + 10 मि. नियम'],
+          ['मॉक विश्लेषण व जून योजना', 'स्कोर को मॉक टैब में सेव करें']
+        ]
+      },
+      {
+        w: 21, month: 'जून 2027', type: 'mock',
+        L1: 'रिवीज़न-2: भूगोल व इतिहास मानचित्र · 2 फुल मॉक',
+        L2: 'रिवीज़न-2: गणित कठिन सवाल टाइमर · 2 फुल मॉक',
+        slotsL1: [
+          ['भूगोल मानचित्र पूर्ण दोहराव', 'भौतिक प्रदेश, नदियाँ, वन, खनिज'],
+          ['इतिहास कालक्रम पूर्ण दोहराव', 'सभ्यताएँ, राजवंश, 1857, एकीकरण'],
+          ['फुल मॉक टेस्ट #1 (बुधवार/शनिवार)', '150 प्रश्न + 5वाँ विकल्प (E)'],
+          ['मॉक टेस्ट गहन विश्लेषण', 'गलत प्रश्नों का मूल कारण लिखें'],
+          ['कमजोर अध्याय सुधार स्लॉट', 'Error Notebook अपडेट करें'],
+          ['Active Recall + करंट अफेयर्स', 'दैनिक 30 मि. समसामयिकी']
+        ],
+        slotsL2: [
+          ['गणित कठिन सवाल (टाइमर अभ्यास)', 'ज्यामिति, क्षेत्रमिति व समीकरण'],
+          ['सूत्र-कॉपी व तेज़ गणना ट्रिक्स', 'समय बचाने की रणनीति'],
+          ['फुल मॉक टेस्ट #1 (बुधवार/शनिवार)', '150 प्रश्न + 5वाँ विकल्प (E)'],
+          ['मॉक टेस्ट गहन विश्लेषण', 'स्कोर को मॉक टैब में सेव करें'],
+          ['कमजोर अध्याय सुधार स्लॉट', 'सवाल दोबारा हल करें'],
+          ['Active Recall + विज्ञान नियम', 'दैनिक सूत्र दोहराव']
+        ]
+      },
+      {
+        w: 22, month: 'जून 2027', type: 'mock',
+        L1: 'रिवीज़न-2: कला-संस्कृति, बोलियाँ, RTE · 2 फुल मॉक',
+        L2: 'रिवीज़न-2: राज. GK (130 अंक) व RTE · 2 फुल मॉक',
+        slotsL1: [
+          ['कला-संस्कृति पूर्ण दोहराव', 'किले, मेले, नृत्य, वाद्य व संत'],
+          ['बोलियाँ, साहित्यकार व RTE धाराएँ', 'अंतिम तथ्य तालिका'],
+          ['फुल मॉक टेस्ट (2 मॉक/सप्ताह)', 'OMR गोले भरने का समय मापें'],
+          ['मॉक विश्लेषण व Error Log', 'तुक्का कम करें (−1/3 नियम)'],
+          ['योजनाएँ व शैक्षिक परिदृश्य दोहराव', 'भाग 2 की पकड़ मज़बूत करें'],
+          ['Active Recall + करंट अफेयर्स', 'मॉक स्कोर लॉग में सेव करें']
+        ],
+        slotsL2: [
+          ['भाग 1: राज. भूगोल-इतिहास-संस्कृति', '80 अंक मुख्य बिंदु दोहराव'],
+          ['भाग 2: राज. GK, योजनाएँ व RTE', '50 अंक धाराएँ व आँकड़े'],
+          ['फुल मॉक टेस्ट (2 मॉक/सप्ताह)', '150 प्रश्न + 5वाँ विकल्प (E)'],
+          ['मॉक विश्लेषण व Error Log', 'कमजोर प्रश्नों को अलग नोट करें'],
+          ['गणित-विज्ञान मिश्रित 30 PYQ', 'गति व सटीकता अभ्यास'],
+          ['Active Recall + करंट अफेयर्स', 'मॉक स्कोर लॉग में सेव करें']
+        ]
+      },
+      {
+        w: 23, month: 'जून 2027', type: 'mock',
+        L1: 'रिवीज़न-2: शिक्षण विधियाँ व विषय · 2 फुल मॉक',
+        L2: 'रिवीज़न-2: विज्ञान NCERT नियम व उदाहरण · 2 फुल मॉक',
+        slotsL1: [
+          ['पाँचों विषयों की शिक्षण विधियाँ', '40 अंक तुलनात्मक चार्ट दोहराव'],
+          ['विद्यालय विषय त्वरित दोहराव', 'हिन्दी, English, गणित, विज्ञान, SST'],
+          ['फुल मॉक टेस्ट (2 मॉक/सप्ताह)', '150 प्रश्न OMR सहित'],
+          ['मॉक विश्लेषण व Error Log', 'गलत प्रश्नों की संख्या घटाएँ'],
+          ['मनोविज्ञान व ICT त्वरित दोहराव', '30 अंक सुरक्षित करें'],
+          ['Active Recall + अगले सप्ताह की सूची', '220+ स्कोर का लक्ष्य रखें']
+        ],
+        slotsL2: [
+          ['विज्ञान NCERT नियम व उदाहरण', 'भौतिकी, रसायन व जीव विज्ञान'],
+          ['शिक्षण विधियाँ + मनोविज्ञान + ICT', '50 अंक त्वरित दोहराव'],
+          ['फुल मॉक टेस्ट (2 मॉक/सप्ताह)', '150 प्रश्न OMR सहित'],
+          ['मॉक विश्लेषण व Error Log', 'गलत प्रश्नों की संख्या घटाएँ'],
+          ['गणित 25 समयबद्ध सवाल', 'कठिन प्रश्नों को छोड़ने की कला'],
+          ['Active Recall + अगले सप्ताह की सूची', '220+ स्कोर का लक्ष्य रखें']
+        ]
+      },
+      {
+        w: 24, month: 'जून 2027', type: 'revision',
+        L1: '6 माह राज. करंट अफेयर्स लॉक · Error Log सुधार',
+        L2: '6 माह राज. करंट अफेयर्स लॉक · Error Log सुधार',
+        slotsL1: [
+          ['जनवरी–जून राज. करंट अफेयर्स', 'योजनाएँ, बजट, खेल व पुरस्कार'],
+          ['Error Notebook पूर्ण दोहराव', 'जून के सभी मॉक की गलतियाँ'],
+          ['कमजोर विषयों का विशेष स्लॉट', 'डायग्राम/मानचित्र से सुधारें'],
+          ['150-प्रश्न मासिक जाँच मॉक', 'OMR सटीकता जांचें'],
+          ['OMR 5वें विकल्प (E) की समीक्षा', '0 खाली गोले सुनिश्चित करें'],
+          ['जुलाई 10-घंटे रैंप की योजना', 'ऊर्जा व नींद का समय तय करें']
+        ],
+        slotsL2: [
+          ['जनवरी–जून राज. करंट अफेयर्स', 'योजनाएँ, बजट, खेल व पुरस्कार'],
+          ['Error Notebook पूर्ण दोहराव', 'जून के सभी मॉक की गलतियाँ'],
+          ['गणित-विज्ञान कठिन सवाल सुधार', 'फिर से हल करके देखें'],
+          ['150-प्रश्न मासिक जाँच मॉक', 'OMR सटीकता जांचें'],
+          ['OMR 5वें विकल्प (E) की समीक्षा', '0 खाली गोले सुनिश्चित करें'],
+          ['जुलाई 10-घंटे रैंप की योजना', 'ऊर्जा व नींद का समय तय करें']
+        ]
+      },
+      {
+        w: 25, month: 'जुलाई 2027', type: 'mock',
+        L1: '10 घं./दिन: RSSB पुराने पेपर + 3 फुल मॉक',
+        L2: '10 घं./दिन: समय प्रबंधन (55/30/55/10 मि.) + 3 मॉक',
+        slotsL1: [
+          ['RSSB पुराने प्रश्न पत्र (अभ्यास)', 'पैटर्न व बार-बार पूछे तथ्य'],
+          ['भाग 1 (100 अंक) रैपिड दोहराव', 'भूगोल, इतिहास व संस्कृति'],
+          ['फुल मॉक टेस्ट (3 मॉक/सप्ताह)', '10 घं./दिन का गहन अभ्यास'],
+          ['मॉक विश्लेषण व कमजोर बिंदु सुधार', 'हर गलत उत्तर का कारण लिखें'],
+          ['भाग 2+4 त्वरित दोहराव', 'शैक्षिक परिदृश्य, RTE व विधियाँ'],
+          ['Active Recall + करंट अफेयर्स', 'लक्ष्य: 230+ स्कोर']
+        ],
+        slotsL2: [
+          ['समय प्रबंधन अभ्यास (55/30/55/10 मि.)', 'पेपर हल करने का क्रम तय करें'],
+          ['RSSB पुराने गणित-विज्ञान प्रश्न', 'गति व सटीकता जाँच'],
+          ['फुल मॉक टेस्ट (3 मॉक/सप्ताह)', '10 घं./दिन का गहन अभ्यास'],
+          ['मॉक विश्लेषण व सूत्र-कॉपी सुधार', 'गणना समय कम करें'],
+          ['भाग 1+2 (130 अंक) त्वरित दोहराव', 'मानचित्र व मुख्य तथ्य'],
+          ['Active Recall + करंट अफेयर्स', 'लक्ष्य: 230+ स्कोर']
+        ]
+      },
+      {
+        w: 26, month: 'जुलाई 2027', type: 'mock',
+        L1: 'रिवीज़न-3: वन-पेजर नोट्स + मानचित्र + 3 फुल मॉक',
+        L2: 'रिवीज़न-3: सूत्र-कॉपी + Error Log + 3 फुल मॉक',
+        slotsL1: [
+          ['सभी विषयों के वन-पेजर नोट्स', 'सुबह का त्वरित दोहराव'],
+          ['मानचित्र व तिथियों का चार्ट', 'दृश्य स्मृति से याद करें'],
+          ['फुल मॉक टेस्ट (3 मॉक/सप्ताह)', 'टाइमर व 5वाँ विकल्प अनिवार्य'],
+          ['मॉक विश्लेषण व Error Log', 'कमजोर खंड पर तुरंत काम करें'],
+          ['हिन्दी/English/गणित त्वरित अभ्यास', 'भाग 3 के 50 अंक पक्के करें'],
+          ['Active Recall + मॉक लॉग अपडेट', 'लक्ष्य: 235+ स्कोर']
+        ],
+        slotsL2: [
+          ['गणित पूर्ण सूत्र-कॉपी दोहराव', 'सुबह तरोताजा दिमाग से'],
+          ['विज्ञान वन-पेजर नोट्स व आरेख', 'NCERT कक्षा 6–10 मुख्य बिंदु'],
+          ['फुल मॉक टेस्ट (3 मॉक/सप्ताह)', 'टाइमर व 5वाँ विकल्प अनिवार्य'],
+          ['मॉक विश्लेषण व Error Log', 'बार-बार होने वाली गलतियाँ मिटाएँ'],
+          ['राज. GK व RTE त्वरित दोहराव', 'भाग 1+2 के तथ्य पक्के करें'],
+          ['Active Recall + मॉक लॉग अपडेट', 'लक्ष्य: 235+ स्कोर']
+        ]
+      },
+      {
+        w: 27, month: 'जुलाई 2027', type: 'mock',
+        L1: 'बजट/फ्लैगशिप आँकड़े + 3 फुल मॉक (235+)',
+        L2: 'बजट/फ्लैगशिप आँकड़े + 3 फुल मॉक (235+)',
+        slotsL1: [
+          ['राजस्थान बजट व आर्थिक समीक्षा मुख्य बिंदु', 'फ्लैगशिप योजना आँकड़े'],
+          ['समसामयिकी व सरकारी पोर्टल', 'अतिरिक्त करंट अफेयर्स लॉक'],
+          ['फुल मॉक टेस्ट (3 मॉक/सप्ताह)', '150 प्रश्न OMR के साथ'],
+          ['मॉक विश्लेषण (गलत < 15 रखें)', 'नकारात्मक अंकन नियंत्रण'],
+          ['मनोविज्ञान + ICT वन-पेजर दोहराव', 'कम समय में पूरे 30 अंक'],
+          ['Active Recall + स्कोर सुधार योजना', 'लक्ष्य: 235+ स्कोर']
+        ],
+        slotsL2: [
+          ['राजस्थान बजट व आर्थिक समीक्षा मुख्य बिंदु', 'फ्लैगशिप योजना आँकड़े'],
+          ['विज्ञान संख्यात्मक प्रश्न दोहराव', 'विद्युत, बल-गति व प्रकाश'],
+          ['फुल मॉक टेस्ट (3 मॉक/सप्ताह)', '150 प्रश्न OMR के साथ'],
+          ['मॉक विश्लेषण (गलत < 15 रखें)', 'नकारात्मक अंकन नियंत्रण'],
+          ['गणित-विज्ञान शिक्षण विधियाँ दोहराव', 'कम समय में पूरे 20 अंक'],
+          ['Active Recall + स्कोर सुधार योजना', 'लक्ष्य: 235+ स्कोर']
+        ]
+      },
+      {
+        w: 28, month: 'जुलाई 2027', type: 'revision',
+        L1: 'OMR 5वाँ विकल्प (E) सटीकता जाँच + कैच-अप',
+        L2: 'OMR 5वाँ विकल्प (E) सटीकता जाँच + कैच-अप',
+        slotsL1: [
+          ['OMR 5वाँ विकल्प (E) सटीकता ड्रिल', '0 खाली गोले की पक्की आदत'],
+          ['जुलाई Error Notebook पूर्ण लॉक', 'सभी 9 मॉक की गलतियाँ दोहराएँ'],
+          ['छूटे/कमजोर विषय कैच-अप', 'अंतिम बार गहराई से समझें'],
+          ['150-प्रश्न सटीकता जाँच मॉक', 'गति से ज्यादा शुद्धता पर जोर'],
+          ['RTE धाराएँ व मुख्य अनुच्छेद दोहराव', 'रटने वाले तथ्य पक्के करें'],
+          ['अगस्त फाइनल पॉलिश योजना', 'आत्मविश्वास बनाए रखें']
+        ],
+        slotsL2: [
+          ['OMR 5वाँ विकल्प (E) सटीकता ड्रिल', '0 खाली गोले की पक्की आदत'],
+          ['जुलाई Error Notebook पूर्ण लॉक', 'सभी 9 मॉक की गलतियाँ दोहराएँ'],
+          ['छूटे/कमजोर विषय कैच-अप', 'अंतिम बार सूत्र व नियम समझें'],
+          ['150-प्रश्न सटीकता जाँच मॉक', 'गति से ज्यादा शुद्धता पर जोर'],
+          ['RTE धाराएँ व बोलियाँ-साहित्यकार', 'तथ्य सूची पक्की करें'],
+          ['अगस्त फाइनल पॉलिश योजना', 'आत्मविश्वास बनाए रखें']
+        ]
+      },
+      {
+        w: 29, month: 'अगस्त 2027', type: 'mock',
+        L1: 'रैपिड रिवीज़न-4: Error Notebook व करंट अफेयर्स',
+        L2: 'रैपिड रिवीज़न-4: Error Notebook व सूत्र-कॉपी',
+        slotsL1: [
+          ['Error Notebook रैपिड रिवीज़न', 'सबसे महत्वपूर्ण व्यक्तिगत नोट्स'],
+          ['वार्षिक करंट अफेयर्स सार', 'प्रमुख तिथियाँ, योजनाएँ, पुरस्कार'],
+          ['फुल मॉक टेस्ट (2–3 मॉक)', 'परीक्षा समय पर हल करें'],
+          ['त्वरित विश्लेषण (केवल मुख्य गलतियाँ)', 'मनोबल ऊँचा रखें'],
+          ['भूगोल-इतिहास-संस्कृति वन-पेजर', 'आँखों से स्कैन करें'],
+          ['हल्की दोहराई व अच्छी नींद', 'थकान न बढ़ने दें']
+        ],
+        slotsL2: [
+          ['Error Notebook व सूत्र-कॉपी', 'सबसे महत्वपूर्ण व्यक्तिगत नोट्स'],
+          ['वार्षिक करंट अफेयर्स सार', 'प्रमुख तिथियाँ, योजनाएँ, पुरस्कार'],
+          ['फुल मॉक टेस्ट (2–3 मॉक)', 'परीक्षा समय पर हल करें'],
+          ['त्वरित विश्लेषण (केवल मुख्य गलतियाँ)', 'मनोबल ऊँचा रखें'],
+          ['विज्ञान नियम व राज. GK वन-पेजर', 'तेज़ दोहराव'],
+          ['हल्की दोहराई व अच्छी नींद', 'थकान न बढ़ने दें']
+        ]
+      },
+      {
+        w: 30, month: 'अगस्त 2027', type: 'mock',
+        L1: 'RTE धाराएँ, साहित्यकार + 3 फुल मॉक (245+)',
+        L2: 'विज्ञान नियम, मानचित्र + 3 फुल मॉक (245+)',
+        slotsL1: [
+          ['RTE धाराएँ व शैक्षिक योजनाएँ', 'अंतिम तथ्य लॉक करें'],
+          ['साहित्यकार, ग्रंथ व बोलियाँ', 'भ्रम वाले नाम अलग-अलग पढ़ें'],
+          ['फुल मॉक टेस्ट (3 मॉक)', 'टॉप रैंक लक्ष्य: 245+'],
+          ['गलतियों की त्वरित समीक्षा', 'तुक्का पूरी तरह बंद'],
+          ['शिक्षण विधियाँ व मनोविज्ञान सार', 'त्वरित चार्ट देखें'],
+          ['Active Recall व आत्मविश्वास', 'पर्याप्त नींद लें']
+        ],
+        slotsL2: [
+          ['विज्ञान नियम, मात्रक व सूत्र', 'अंतिम तथ्य लॉक करें'],
+          ['राज. मानचित्र व प्रमुख स्थल', 'भ्रम वाले स्थान साफ करें'],
+          ['फुल मॉक टेस्ट (3 मॉक)', 'टॉप रैंक लक्ष्य: 245+'],
+          ['गलतियों की त्वरित समीक्षा', 'गणित गणना शांति से करें'],
+          ['शिक्षण विधियाँ व मनोविज्ञान सार', 'त्वरित चार्ट देखें'],
+          ['Active Recall व आत्मविश्वास', 'पर्याप्त नींद लें']
+        ]
+      },
+      {
+        w: 31, month: 'अगस्त 2027', type: 'mock',
+        L1: 'हर दूसरे दिन 1 मॉक · गलत प्रश्न 10 से कम रखें',
+        L2: 'हर दूसरे दिन 1 मॉक · गलत प्रश्न 10 से कम रखें',
+        slotsL1: [
+          ['हर दूसरे दिन 1 फुल मॉक टेस्ट', 'असली परीक्षा जैसा माहौल'],
+          ['अंतिम शुद्धता लक्ष्य: गलत < 10', 'नकारात्मक अंकन शून्य के पास'],
+          ['मॉक के बीच हल्का वन-पेजर दोहराव', 'केवल पक्के तथ्य दोहराएँ'],
+          ['5वें विकल्प (E) का अंतिम अभ्यास', '10 अतिरिक्त मिनट का सही उपयोग'],
+          ['कमजोर परंतु उच्च-अंक वाले तथ्य', 'केवल संक्षिप्त नोट्स'],
+          ['विश्राम व परीक्षा-दिन तैयारी', 'शांत दिमाग रखें']
+        ],
+        slotsL2: [
+          ['हर दूसरे दिन 1 फुल मॉक टेस्ट', 'असली परीक्षा जैसा माहौल'],
+          ['अंतिम शुद्धता लक्ष्य: गलत < 10', 'नकारात्मक अंकन शून्य के पास'],
+          ['गणित-विज्ञान सूत्र हल्का दोहराव', 'केवल पक्के सूत्र देखें'],
+          ['5वें विकल्प (E) का अंतिम अभ्यास', '10 अतिरिक्त मिनट का सही उपयोग'],
+          ['राज. GK के उच्च-अंक वाले तथ्य', 'केवल संक्षिप्त नोट्स'],
+          ['विश्राम व परीक्षा-दिन तैयारी', 'शांत दिमाग रखें']
+        ]
+      },
+      {
+        w: 32, month: 'अगस्त 2027', type: 'revision',
+        L1: 'अंतिम 5 दिन: हल्की दोहराई, पूरी नींद, कोई नई किताब नहीं',
+        L2: 'अंतिम 5 दिन: हल्की दोहराई, पूरी नींद, कोई नई किताब नहीं',
+        slotsL1: [
+          ['केवल अपने संक्षिप्त नोट्स देखें', 'कोई नई किताब या टेस्ट नहीं'],
+          ['प्रमुख तिथियाँ, धाराएँ व मानचित्र', 'शांत मन से पलटें'],
+          ['परीक्षा केंद्र व एडमिट कार्ड जाँच', 'ID प्रूफ, पेन व समय-प्रबंधन'],
+          ['हल्का वॉक व 7–8 घंटे की नींद', 'तनाव मुक्त रहें'],
+          ['परीक्षा रणनीति दोहराएँ', 'पहले आसान प्रश्न, फिर कठिन'],
+          ['आत्मविश्वास से आगे बढ़ें', '5वाँ विकल्प (E) न भूलें!']
+        ],
+        slotsL2: [
+          ['केवल सूत्र-कॉपी व वन-पेजर देखें', 'कोई नई किताब या टेस्ट नहीं'],
+          ['प्रमुख विज्ञान नियम व मानचित्र', 'शांत मन से पलटें'],
+          ['परीक्षा केंद्र व एडमिट कार्ड जाँच', 'ID प्रूफ, पेन व समय-प्रबंधन'],
+          ['हल्का वॉक व 7–8 घंटे की नींद', 'तनाव मुक्त रहें'],
+          ['परीक्षा रणनीति दोहराएँ', 'पहले आसान प्रश्न, फिर कठिन'],
+          ['आत्मविश्वास से आगे बढ़ें', '5वाँ विकल्प (E) न भूलें!']
+        ]
+      }
+    ];
+
+    const TIME_SLOTS_8H = [
+      { id: 's1', time: '06:00 – 08:00', dur: '2.0 घं.' },
+      { id: 's2', time: '09:30 – 11:00', dur: '1.5 घं.' },
+      { id: 's3', time: '11:30 – 01:00', dur: '1.5 घं.' },
+      { id: 's4', time: '03:30 – 04:30', dur: '1.0 घं.' },
+      { id: 's5', time: '05:00 – 06:00', dur: '1.0 घं.' },
+      { id: 's6', time: '07:30 – 08:30', dur: '1.0 घं.' }
+    ];
+
+    const TIME_SLOTS_10H = [
+      { id: 's1', time: '05:30 – 08:00', dur: '2.5 घं.' },
+      { id: 's2', time: '09:00 – 11:00', dur: '2.0 घं.' },
+      { id: 's3', time: '11:30 – 01:30', dur: '2.0 घं.' },
+      { id: 's4', time: '03:30 – 05:00', dur: '1.5 घं.' },
+      { id: 's5', time: '05:30 – 06:30', dur: '1.0 घं.' },
+      { id: 's6', time: '07:30 – 08:30', dur: '1.0 घं.' }
+    ];
+
+    const AVATARS = ['📚', '🌸', '🚀', '🦉', '⭐', '🎯', '🦁', '🐼', '🌈', '🔥'];
+    const QUOTES = [
+      '✨ छोटी-छोटी रोज़ की जीत ही टॉप रैंक बनाती है!',
+      '🚀 आज का एक घंटा कल की सरकारी सीट पक्की करता है!',
+      '🌸 थक जाओ तो 10 मिनट आराम करो, लेकिन छोड़ो मत।',
+      '🎯 सटीकता > तुक्का! 5वाँ विकल्प (E) हमेशा याद रखें।',
+      '🔥 खुद पर भरोसा रखो — आप टॉप 1% में आ सकते हो!'
+    ];
+    const MONTHS_ORDER = ['जनवरी 2027', 'फरवरी 2027', 'मार्च 2027', 'अप्रैल 2027', 'मई 2027', 'जून 2027', 'जुलाई 2027', 'अगस्त 2027'];
+    const MONTHS_SHORT = ['जन', 'फर', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग'];
+
+    const META_KEY = 'reet_sathi_accounts_v1';
+    let selectedAvatar = AVATARS[0];
+    let meta = { currentId: null, theme: 'light', accounts: [] };
+    let state = null;
+
+    function defaultUserData() {
+      return {
+        level: 'L1',
+        tab: 'today',
+        mapFilter: 'all',
+        activeWeek: { L1: 1, L2: 1 },
+        todayDone: {},
+        weeksDone: { L1: {}, L2: {} },
+        weekFlags: { L1: {}, L2: {} },
+        customBacklog: [],
+        mocks: { L1: [], L2: [] },
+        focusGoalMins: 240,
+        focusLogs: [],
+        friends: []
+      };
+    }
+
+    function normalizeUserData(d) {
+      const base = defaultUserData();
+      if (!d || typeof d !== 'object') return base;
+      base.level = d.level === 'L2' ? 'L2' : 'L1';
+      base.tab = ['today', 'map', 'backlog', 'mock', 'chart'].includes(d.tab) ? d.tab : 'today';
+      base.mapFilter = ['all', 'study', 'revision', 'mock'].includes(d.mapFilter) ? d.mapFilter : 'all';
+      base.activeWeek = {
+        L1: Math.min(32, Math.max(1, Number(d.activeWeek?.L1) || 1)),
+        L2: Math.min(32, Math.max(1, Number(d.activeWeek?.L2) || 1))
+      };
+      base.todayDone = (d.todayDone && typeof d.todayDone === 'object') ? d.todayDone : {};
+      base.weeksDone = {
+        L1: (d.weeksDone?.L1 && typeof d.weeksDone.L1 === 'object') ? d.weeksDone.L1 : {},
+        L2: (d.weeksDone?.L2 && typeof d.weeksDone.L2 === 'object') ? d.weeksDone.L2 : {}
+      };
+      base.weekFlags = {
+        L1: (d.weekFlags?.L1 && typeof d.weekFlags.L1 === 'object') ? d.weekFlags.L1 : {},
+        L2: (d.weekFlags?.L2 && typeof d.weekFlags.L2 === 'object') ? d.weekFlags.L2 : {}
+      };
+      base.customBacklog = Array.isArray(d.customBacklog) ? d.customBacklog : [];
+      base.mocks = {
+        L1: Array.isArray(d.mocks?.L1) ? d.mocks.L1 : [],
+        L2: Array.isArray(d.mocks?.L2) ? d.mocks.L2 : []
+      };
+      base.focusGoalMins = Math.min(720, Math.max(10, Number(d.focusGoalMins) || 240));
+      base.focusLogs = Array.isArray(d.focusLogs) ? d.focusLogs : [];
+      base.friends = Array.isArray(d.friends) ? d.friends : [];
+      return base;
+    }
+
+    function userStoreKey(id) { return 'reet_sathi_data_' + id; }
+
+    function loadMeta() {
+      try {
+        const raw = localStorage.getItem(META_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.accounts)) {
+            meta = {
+              currentId: p.currentId || null,
+              theme: p.theme === 'dark' ? 'dark' : 'light',
+              accounts: p.accounts
+            };
+          }
+        }
+      } catch (e) {}
+
+      // If no accounts exist yet, create a default starter account (migrating v2 if present)
+      if (meta.accounts.length === 0) {
+        const id = 'u_' + Date.now();
+        meta.accounts.push({ id, name: 'मेरा खाता', avatar: '📚', createdAt: new Date().toISOString() });
+        meta.currentId = id;
+        let migrated = defaultUserData();
+        try {
+          const oldV2 = localStorage.getItem('reet_mains_tracker_v2');
+          if (oldV2) migrated = normalizeUserData(JSON.parse(oldV2));
+        } catch (e) {}
+        try { localStorage.setItem(userStoreKey(id), JSON.stringify(migrated)); } catch (e) {}
+        saveMeta();
+      }
+      if (!meta.accounts.some(a => a.id === meta.currentId)) {
+        meta.currentId = meta.accounts[0].id;
+        saveMeta();
+      }
+    }
+
+    function saveMeta() {
+      try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {}
+    }
+
+    function loadCurrentUser() {
+      try {
+        const raw = localStorage.getItem(userStoreKey(meta.currentId));
+        state = normalizeUserData(raw ? JSON.parse(raw) : null);
+      } catch (e) {
+        state = defaultUserData();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(userStoreKey(meta.currentId), JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getCurrentAccount() {
+      return meta.accounts.find(a => a.id === meta.currentId) || meta.accounts[0];
+    }
+
+    function applyTheme() {
+      const dark = meta.theme === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('themeToggleBtn').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      } catch (e) {
+        showToast('कॉपी नहीं हो सका — कृपया चुनकर कॉपी करें।');
+      }
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getActiveWeekObj() {
+      const wNum = Math.min(32, Math.max(1, Number(state.activeWeek[state.level]) || 1));
+      return ROADMAP.find(r => r.w === wNum) || ROADMAP[0];
+    }
+
+    function getSlotsForWeek(level, weekObj) {
+      const times = weekObj.w >= 25 ? TIME_SLOTS_10H : TIME_SLOTS_8H;
+      const content = level === 'L1' ? weekObj.slotsL1 : weekObj.slotsL2;
+      return times.map((t, idx) => ({
+        id: t.id, time: t.time, dur: t.dur, title: content[idx][0], note: content[idx][1]
+      }));
+    }
+
+    // Timer state
+    let timerTotal = 50 * 60;
+    let timerSeconds = timerTotal;
+    let timerId = null;
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = m + ':' + s;
+    }
+
+    function highlightPreset(mins) {
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.mins) === mins);
+      });
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (timerId) { clearInterval(timerId); timerId = null; document.getElementById('timerToggleBtn').textContent = 'शुरू करें'; }
+        const mins = parseInt(btn.dataset.mins, 10);
+        timerTotal = mins * 60;
+        timerSeconds = timerTotal;
+        highlightPreset(mins);
+        updateTimerUI();
+      });
+    });
+
+    document.getElementById('timerToggleBtn').addEventListener('click', () => {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerId) {
+        clearInterval(timerId); timerId = null; btn.textContent = 'जारी रखें';
+      } else {
+        btn.textContent = 'रोकें';
+        timerId = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerId); timerId = null; btn.textContent = 'शुरू करें';
+            recordFocusSession(Math.round(timerTotal / 60), document.getElementById('focusNoteInp').value.trim() || 'पूर्ण टाइमर सत्र');
+            timerSeconds = timerTotal;
+            updateTimerUI();
+            showToast('🎉 शानदार! फोकस सत्र अपने आप सेव हो गया!');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      timerSeconds = timerTotal;
+      document.getElementById('timerToggleBtn').textContent = 'शुरू करें';
+      updateTimerUI();
+    });
+
+    function recordFocusSession(mins, note) {
+      const m = Math.max(1, Math.round(Number(mins) || 0));
+      state.focusLogs.unshift({
+        id: 'f_' + Date.now() + Math.random().toString(36).slice(2, 5),
+        date: todayISO(),
+        mins: m,
+        note: note || 'फोकस सत्र',
+        level: state.level
+      });
+      saveState();
+      renderFocusArea();
+      renderCharts();
+    }
+
+    document.getElementById('saveFocusBtn').addEventListener('click', () => {
+      const elapsedSec = timerTotal - timerSeconds;
+      const mins = elapsedSec >= 60 ? Math.round(elapsedSec / 60) : Math.round(timerTotal / 60);
+      const inp = document.getElementById('focusNoteInp');
+      const note = inp.value.trim() || 'अध्ययन सत्र';
+      recordFocusSession(mins, note);
+      inp.value = '';
+      if (timerId) { clearInterval(timerId); timerId = null; document.getElementById('timerToggleBtn').textContent = 'शुरू करें'; }
+      timerSeconds = timerTotal;
+      updateTimerUI();
+      showToast('✅ ' + mins + ' मिनट का फोकस सत्र सेव हुआ!');
+    });
+
+    // Focus Goal Modal
+    document.getElementById('openFocusGoalBtn').addEventListener('click', () => {
+      document.getElementById('focusGoalInput').value = state.focusGoalMins;
+      document.getElementById('focusGoalModal').classList.remove('hidden');
+    });
+    document.getElementById('cancelFocusGoalBtn').addEventListener('click', () => {
+      document.getElementById('focusGoalModal').classList.add('hidden');
+    });
+    document.getElementById('saveFocusGoalBtn').addEventListener('click', () => {
+      const v = Math.min(720, Math.max(10, Math.round(Number(document.getElementById('focusGoalInput').value) || 240)));
+      state.focusGoalMins = v;
+      saveState();
+      document.getElementById('focusGoalModal').classList.add('hidden');
+      renderFocusArea();
+      showToast('दैनिक फोकस गोल ' + v + ' मिनट सेट हुआ!');
+    });
+
+    // Theme toggle
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      meta.theme = meta.theme === 'dark' ? 'light' : 'dark';
+      saveMeta();
+      applyTheme();
+      renderCharts();
+    });
+
+    // Account modal
+    function renderAvatarPicker() {
+      const box = document.getElementById('avatarPicker');
+      box.innerHTML = AVATARS.map(em => `<button type="button" class="em-btn ${em === selectedAvatar ? 'selected' : ''}" data-em="${em}">${em}</button>`).join('');
+      box.querySelectorAll('.em-btn').forEach(b => b.addEventListener('click', () => {
+        selectedAvatar = b.dataset.em;
+        renderAvatarPicker();
+      }));
+    }
+
+    function renderAccountModal() {
+      const list = document.getElementById('savedAccountsList');
+      list.innerHTML = meta.accounts.map(acc => {
+        const isCur = acc.id === meta.currentId;
+        let pct = 0;
+        try {
+          const d = normalizeUserData(JSON.parse(localStorage.getItem(userStoreKey(acc.id)) || '{}'));
+          const cnt = ROADMAP.filter(r => d.weeksDone[d.level]?.[r.w]).length;
+          pct = Math.round((cnt / 32) * 100);
+        } catch (e) {}
+        return `
+          <div class="acct-row ${isCur ? 'current' : ''}" data-switch-id="${escapeHtml(acc.id)}">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+              <span style="font-size:22px;">${escapeHtml(acc.avatar)}</span>
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:700;color:var(--text-main);">${escapeHtml(acc.name)} ${isCur ? '<span style="font-size:10px;color:var(--primary);">(सक्रिय)</span>' : ''}</div>
+                <div style="font-size:11px;color:var(--text-muted);">प्रगति: ${pct}%</div>
+              </div>
+            </div>
+            ${!isCur && meta.accounts.length > 1 ? `<button type="button" data-del-acct="${escapeHtml(acc.id)}" class="icon-btn" style="font-size:10px;color:var(--rose);padding:4px 7px;">हटाएँ</button>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.acct-row').forEach(row => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('[data-del-acct]')) return;
+          const id = row.dataset.switchId;
+          if (id === meta.currentId) {
+            document.getElementById('accountModal').classList.add('hidden');
+            return;
+          }
+          meta.currentId = id;
+          saveMeta();
+          loadCurrentUser();
+          document.getElementById('accountModal').classList.add('hidden');
+          renderAll();
+          showToast('खाता बदल दिया गया: ' + getCurrentAccount().name);
+        });
+      });
+
+      list.querySelectorAll('[data-del-acct]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const delId = btn.dataset.delAcct;
+          meta.accounts = meta.accounts.filter(a => a.id !== delId);
+          try { localStorage.removeItem(userStoreKey(delId)); } catch (err) {}
+          saveMeta();
+          renderAccountModal();
+          showToast('खाता हटा दिया गया।');
+        });
+      });
+      renderAvatarPicker();
+    }
+
+    document.getElementById('openAccountBtn').addEventListener('click', () => {
+      renderAccountModal();
+      document.getElementById('accountModal').classList.remove('hidden');
+    });
+    document.getElementById('closeAccountBtn').addEventListener('click', () => {
+      document.getElementById('accountModal').classList.add('hidden');
+    });
+    document.getElementById('createAcctBtn').addEventListener('click', () => {
+      const inp = document.getElementById('newAcctName');
+      const name = inp.value.trim();
+      if (!name) {
+        showToast('कृपया अपना नाम लिखें।');
+        return;
+      }
+      const id = 'u_' + Date.now() + Math.random().toString(36).slice(2, 5);
+      meta.accounts.push({ id, name, avatar: selectedAvatar, createdAt: new Date().toISOString() });
+      meta.currentId = id;
+      saveMeta();
+      state = defaultUserData();
+      saveState();
+      inp.value = '';
+      document.getElementById('accountModal').classList.add('hidden');
+      renderAll();
+      showToast('🎉 नया खाता "' + name + '" तैयार है — ताज़ा शुरुआत!');
+    });
+
+    // Week nav
+    document.getElementById('prevWeekBtn').addEventListener('click', () => {
+      const cur = state.activeWeek[state.level] || 1;
+      if (cur > 1) { state.activeWeek[state.level] = cur - 1; saveState(); renderToday(); renderRoadmap(); }
+    });
+    document.getElementById('nextWeekBtn').addEventListener('click', () => {
+      const cur = state.activeWeek[state.level] || 1;
+      if (cur < 32) { state.activeWeek[state.level] = cur + 1; saveState(); renderToday(); renderRoadmap(); }
+    });
+
+    // Level Switch
+    document.getElementById('btnL1').addEventListener('click', () => { state.level = 'L1'; saveState(); renderAll(); });
+    document.getElementById('btnL2').addEventListener('click', () => { state.level = 'L2'; saveState(); renderAll(); });
+
+    // Tabs
+    function setTab(tab) {
+      state.tab = tab;
+      saveState();
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('view-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'chart') renderCharts();
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+    // Map filter
+    function syncMapFilterUI() {
+      document.querySelectorAll('.map-filter').forEach(x => x.classList.toggle('active', x.dataset.filter === state.mapFilter));
+    }
+    document.querySelectorAll('.map-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mapFilter = btn.dataset.filter;
+        saveState();
+        syncMapFilterUI();
+        renderRoadmap();
+      });
+    });
+
+    // Clear Today (scoped)
+    document.getElementById('clearTodayBtn').addEventListener('click', () => {
+      const wObj = getActiveWeekObj();
+      const prefix = state.level + '_w' + wObj.w + '_';
+      Object.keys(state.todayDone).forEach(k => { if (k.startsWith(prefix)) delete state.todayDone[k]; });
+      saveState();
+      renderToday();
+      showToast('सप्ताह ' + wObj.w + ' की दैनिक समय-सारणी रीसेट हुई।');
+    });
+
+    // Backlog add
+    function addCustomBacklog() {
+      const inp = document.getElementById('backlogInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      state.customBacklog.unshift({ id: 'b_' + Date.now() + Math.random().toString(36).slice(2, 5), text: val, level: state.level });
+      inp.value = '';
+      saveState();
+      renderBacklog();
+      renderCharts();
+      showToast('बैकलॉग में जोड़ा गया।');
+    }
+    document.getElementById('addBacklogBtn').addEventListener('click', addCustomBacklog);
+    document.getElementById('backlogInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustomBacklog(); } });
+
+    // Mock calculator
+    function computeScore() {
+      const c = Math.max(0, Math.min(150, Math.floor(Number(document.getElementById('inpCorrect').value) || 0)));
+      const w = Math.max(0, Math.min(150, Math.floor(Number(document.getElementById('inpWrong').value) || 0)));
+      const b = Math.max(0, Math.min(150, Math.floor(Number(document.getElementById('inpBlank').value) || 0)));
+      const total = c + w + b;
+      const optE = Math.max(0, 150 - total);
+      const saveBtn = document.getElementById('saveMockBtn');
+      const optEEl = document.getElementById('calcOptionE');
+      const st = document.getElementById('calcStatus');
+
+      if (total > 150) {
+        document.getElementById('calcScore').textContent = '—';
+        optEEl.textContent = 'कुल प्रश्न ' + total + '/150 हो गए — 150 के भीतर रखें।';
+        optEEl.style.color = 'var(--rose)';
+        st.textContent = 'त्रुटि: योग 150 से अधिक नहीं हो सकता।';
+        st.style.color = 'var(--rose)';
+        saveBtn.disabled = true;
+        return { c, w, b, score: 0, valid: false };
+      }
+
+      saveBtn.disabled = false;
+      optEEl.textContent = 'विकल्प E से सुरक्षित छोड़े: ' + optE + ' (कुल: ' + total + ' + ' + optE + ' = 150)';
+      optEEl.style.color = 'var(--text-muted)';
+
+      const score = Math.max(0, (c * 2) - (w * (2 / 3)) - (b * (2 / 3)));
+      document.getElementById('calcScore').textContent = score.toFixed(2);
+      if (b > 15) {
+        st.textContent = 'चेतावनी: 15 से अधिक खाली गोले (अयोग्यता खतरा!)';
+        st.style.color = 'var(--rose)';
+      } else if (score >= 245) {
+        st.textContent = 'टॉप रैंक ज़ोन (245+ लक्ष्य पूरा)';
+        st.style.color = 'var(--emerald)';
+      } else {
+        const cut = state.level === 'L1' ? 185.70 : 216.17;
+        if (score >= cut) {
+          st.textContent = '2026 कट-ऑफ से ऊपर (+' + (score - cut).toFixed(1) + ' अंक)';
+          st.style.color = 'var(--primary)';
+        } else {
+          st.textContent = '2026 कट-ऑफ से ' + (cut - score).toFixed(1) + ' अंक कम';
+          st.style.color = 'var(--amber)';
+        }
+      }
+      return { c, w, b, score, valid: true };
+    }
+    ['inpCorrect', 'inpWrong', 'inpBlank'].forEach(id => document.getElementById(id).addEventListener('input', computeScore));
+
+    document.getElementById('saveMockBtn').addEventListener('click', () => {
+      const { c, w, b, score, valid } = computeScore();
+      if (!valid) return;
+      const weak = document.getElementById('inpWeakTopic').value.trim();
+      const dateStr = new Date().toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+      state.mocks[state.level].unshift({
+        id: 'm_' + Date.now() + Math.random().toString(36).slice(2, 5),
+        date: dateStr, c, w, b, score: Number(score.toFixed(2)), weak
+      });
+      document.getElementById('inpWeakTopic').value = '';
+      saveState();
+      renderMocks();
+      renderCharts();
+      showToast('मॉक स्कोर सेव हो गया!');
+    });
+
+    // Reset Modal
+    document.getElementById('openResetBtn').addEventListener('click', () => {
+      document.getElementById('resetAcctName').textContent = getCurrentAccount().name;
+      document.getElementById('resetModal').classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => document.getElementById('resetModal').classList.add('hidden'));
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      const keepLevel = state.level;
+      state = defaultUserData();
+      state.level = keepLevel;
+      saveState();
+      document.getElementById('resetModal').classList.add('hidden');
+      renderAll();
+      showToast('इस खाते का डेटा रीसेट हो गया।');
+    });
+
+    // Duo friend invite code (base64 unicode-safe)
+    function encodeDuoCode() {
+      const acc = getCurrentAccount();
+      const doneCnt = ROADMAP.filter(r => state.weeksDone[state.level][r.w]).length;
+      const mocks = state.mocks[state.level] || [];
+      const avg = mocks.length ? Number((mocks.reduce((a, b) => a + b.score, 0) / mocks.length).toFixed(1)) : 0;
+      const focusMins = state.focusLogs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+      const payload = { n: acc.name, a: acc.avatar, l: state.level, p: Math.round((doneCnt / 32) * 100), w: doneCnt, m: avg, f: focusMins };
+      return 'REET-' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+
+    function decodeDuoCode(code) {
+      const clean = (code || '').trim();
+      if (!clean.startsWith('REET-')) return null;
+      try {
+        const obj = JSON.parse(decodeURIComponent(escape(atob(clean.slice(5)))));
+        if (!obj || !obj.n) return null;
+        return {
+          id: 'fr_' + Date.now() + Math.random().toString(36).slice(2, 5),
+          name: String(obj.n).slice(0, 24),
+          avatar: String(obj.a || '🎓').slice(0, 4),
+          level: obj.l === 'L2' ? 'L2' : 'L1',
+          pct: Math.min(100, Math.max(0, Number(obj.p) || 0)),
+          weeks: Math.min(32, Math.max(0, Number(obj.w) || 0)),
+          mockAvg: Number(obj.m) || 0,
+          focusMins: Number(obj.f) || 0
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    document.getElementById('copyDuoBtn').addEventListener('click', () => {
+      copyText(document.getElementById('myDuoCode').value, 'दोस्त कोड कॉपी हुआ! WhatsApp पर भेजें।');
+    });
+
+    document.getElementById('addFriendBtn').addEventListener('click', () => {
+      const inp = document.getElementById('friendCodeInp');
+      const fr = decodeDuoCode(inp.value);
+      if (!fr) {
+        showToast('सही "REET-..." कोड पेस्ट करें।');
+        return;
+      }
+      const idx = state.friends.findIndex(x => x.name === fr.name && x.level === fr.level);
+      if (idx >= 0) state.friends[idx] = fr;
+      else state.friends.unshift(fr);
+      inp.value = '';
+      saveState();
+      renderDuoList();
+      showToast('🤝 ' + fr.name + ' आपकी Duo सूची में जुड़ गए!');
+    });
+
+    document.getElementById('copyProgressBtn').addEventListener('click', () => {
+      const acc = getCurrentAccount();
+      const doneCnt = ROADMAP.filter(r => state.weeksDone[state.level][r.w]).length;
+      const pct = Math.round((doneCnt / 32) * 100);
+      const focusMins = state.focusLogs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+      const mocks = state.mocks[state.level] || [];
+      const avg = mocks.length ? (mocks.reduce((a, b) => a + b.score, 0) / mocks.length).toFixed(1) : '—';
+      const txt = `${acc.avatar} ${acc.name} — REET मुख्य (${state.level})\nपूर्ण सप्ताह: ${doneCnt}/32 (${pct}%)\nकुल फोकस समय: ${focusMins} मिनट\nऔसत मॉक स्कोर: ${avg}/300\nइनवाइट कोड: ${encodeDuoCode()}`;
+      copyText(txt, 'प्रगति रिपोर्ट कॉपी हो गई!');
+    });
+
+    // Renderers
+    function renderHeader() {
+      const acc = getCurrentAccount();
+      document.getElementById('openAccountBtn').textContent = acc.avatar;
+      document.getElementById('hdrUserName').textContent = acc.name;
+      const isL1 = state.level === 'L1';
+      document.getElementById('btnL1').className = isL1 ? 'lvl-btn active-l1' : 'lvl-btn';
+      document.getElementById('btnL2').className = !isL1 ? 'lvl-btn active-l2' : 'lvl-btn';
+
+      const cnt = ROADMAP.filter(r => state.weeksDone[state.level][r.w]).length;
+      const pct = Math.round((cnt / 32) * 100);
+      document.getElementById('progressLabel').textContent = (isL1 ? 'L1' : 'L2 गणित-विज्ञान') + ' प्रगति (' + cnt + '/32 सप्ताह)';
+      document.getElementById('progressPct').textContent = pct + '%';
+      document.getElementById('progressPct').style.color = isL1 ? 'var(--primary)' : 'var(--teal)';
+      const bar = document.getElementById('progressBar');
+      bar.style.width = pct + '%';
+      bar.className = isL1 ? 'prog-fill' : 'prog-fill teal';
+    }
+
+    function renderFocusArea() {
+      const today = todayISO();
+      const todayLogs = state.focusLogs.filter(f => f.date === today);
+      const todayMins = todayLogs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+      const goal = state.focusGoalMins;
+      const pct = Math.min(100, Math.round((todayMins / goal) * 100));
+      document.getElementById('focusGoalStatus').textContent = 'आज का फोकस: ' + todayMins + ' / ' + goal + ' मि. (' + pct + '%)';
+      document.getElementById('focusGoalFill').style.width = pct + '%';
+
+      const list = document.getElementById('focusHistoryList');
+      if (todayLogs.length === 0) {
+        list.innerHTML = '<div style="font-size:11px;color:var(--text-muted);text-align:center;padding:4px 0;">आज अभी कोई फोकस सत्र सेव नहीं हुआ।</div>';
+        return;
+      }
+      list.innerHTML = todayLogs.slice(0, 6).map(f => `
+        <div class="focus-item">
+          <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            <strong>${f.mins} मि.</strong> · ${escapeHtml(f.note)}
+          </div>
+          <button type="button" data-del-focus="${escapeHtml(f.id)}" style="border:none;background:none;color:var(--rose);font-size:11px;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+      `).join('');
+      list.querySelectorAll('[data-del-focus]').forEach(b => b.addEventListener('click', () => {
+        state.focusLogs = state.focusLogs.filter(x => x.id !== b.dataset.delFocus);
+        saveState();
+        renderFocusArea();
+        renderCharts();
+      }));
+    }
+
+    function renderToday() {
+      const d = new Date();
+      const wObj = getActiveWeekObj();
+      const hoursLabel = wObj.w >= 25 ? '10 घंटे' : '8 घंटे';
+      document.getElementById('todayDateText').textContent = d.toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('todayLevelTitle').textContent = state.level === 'L1'
+        ? 'लेवल-1 (' + hoursLabel + ' दैनिक लक्ष्य)'
+        : 'लेवल-2 गणित-विज्ञान (' + hoursLabel + ')';
+      document.getElementById('dailyHeading').textContent = 'आज की ' + hoursLabel + ' समय-सारणी';
+      document.getElementById('dailySubHeading').textContent = 'सप्ताह ' + wObj.w + ' (' + wObj.month + ') के सिलेबस से सिंक';
+
+      document.getElementById('activeWeekLabel').textContent = 'सप्ताह ' + wObj.w + ' · ' + wObj.month;
+      document.getElementById('activeWeekTypeBadge').textContent = wObj.type === 'revision' ? 'रिवीज़न' : wObj.type === 'mock' ? 'मॉक' : 'पढ़ाई';
+      document.getElementById('activeWeekTopicText').textContent = state.level === 'L1' ? wObj.L1 : wObj.L2;
+      document.getElementById('cuteMotivation').textContent = QUOTES[(wObj.w - 1) % QUOTES.length];
+
+      document.getElementById('prevWeekBtn').disabled = wObj.w <= 1;
+      document.getElementById('nextWeekBtn').disabled = wObj.w >= 32;
+
+      const slots = getSlotsForWeek(state.level, wObj);
+      const doneCount = slots.filter(s => state.todayDone[state.level + '_w' + wObj.w + '_' + s.id]).length;
+      document.getElementById('todaySlotsDone').textContent = doneCount + '/6';
+
+      const list = document.getElementById('todaySlotsList');
+      list.innerHTML = slots.map(s => {
+        const key = state.level + '_w' + wObj.w + '_' + s.id;
+        const checked = !!state.todayDone[key];
+        return `
+          <div data-slot="${key}" class="slot-row ${checked ? 'done' : ''}">
+            <div class="slot-chk">${checked ? '✓' : ''}</div>
+            <div class="slot-body">
+              <div class="slot-top">
+                <span class="slot-time num">${s.time}</span>
+                <span class="slot-dur">${s.dur}</span>
+              </div>
+              <div class="slot-title">${escapeHtml(s.title)}</div>
+              <div class="slot-note">${escapeHtml(s.note)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.slot-row').forEach(el => {
+        el.addEventListener('click', () => {
+          const k = el.dataset.slot;
+          state.todayDone[k] = !state.todayDone[k];
+          saveState();
+          renderToday();
+        });
+      });
+
+      renderFocusArea();
+    }
+
+    function renderRoadmap() {
+      syncMapFilterUI();
+      const doneMap = state.weeksDone[state.level] || {};
+      const flagMap = state.weekFlags[state.level] || {};
+      const activeW = state.activeWeek[state.level] || 1;
+      const items = ROADMAP.filter(r => state.mapFilter === 'all' || r.type === state.mapFilter);
+      const list = document.getElementById('roadmapList');
+      list.innerHTML = items.map(r => {
+        const isDone = !!doneMap[r.w];
+        const isFlag = !!flagMap[r.w];
+        const isActive = r.w === activeW;
+        const isRev = r.type === 'revision';
+        const isMock = r.type === 'mock';
+        const badge = isRev ? '<span class="badge b-rev">रिवीज़न</span>'
+          : isMock ? '<span class="badge b-mock">मॉक</span>'
+          : '<span class="badge b-study">पढ़ाई</span>';
+        const cls = 'week-card' + (isDone ? ' is-done' : '') + (isActive ? ' is-active' : (isRev ? ' is-rev' : ''));
+        const text = state.level === 'L1' ? r.L1 : r.L2;
+        return `
+          <div class="${cls}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:12px;font-weight:700;">सप्ताह ${r.w}</span>
+                <span style="font-size:11px;color:var(--text-muted);">${r.month}</span>
+                ${badge}
+                ${isActive ? '<span class="badge b-active">सक्रिय</span>' : ''}
+              </div>
+              <button type="button" data-flag="${r.w}" class="flag-btn ${isFlag ? 'flagged' : ''}">${isFlag ? 'बैकलॉग है' : 'बैकलॉग?'}</button>
+            </div>
+            <p style="margin:8px 0 0;font-size:13px;line-height:1.45;${isDone ? 'text-decoration:line-through;color:var(--text-muted);' : 'color:var(--text-main);'}">${escapeHtml(text)}</p>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+              <button type="button" data-open-week="${r.w}" style="border:none;background:none;color:var(--primary);font-size:12px;font-weight:700;cursor:pointer;">आज में खोलें →</button>
+              <button type="button" data-done="${r.w}" class="done-btn ${isDone ? 'is-done' : ''}">${isDone ? '✓ पूर्ण हुआ' : 'पूर्ण टिक करें'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-open-week]').forEach(b => b.addEventListener('click', () => {
+        const w = Number(b.dataset.openWeek);
+        state.activeWeek[state.level] = w;
+        saveState();
+        renderToday();
+        renderRoadmap();
+        setTab('today');
+        showToast('सप्ताह ' + w + ' की दैनिक समय-सारणी खुली।');
+      }));
+
+      list.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', () => {
+        const w = Number(b.dataset.done);
+        state.weeksDone[state.level][w] = !state.weeksDone[state.level][w];
+        if (state.weeksDone[state.level][w]) state.weekFlags[state.level][w] = false;
+        saveState();
+        renderHeader();
+        renderRoadmap();
+        renderBacklog();
+        renderCharts();
+      }));
+
+      list.querySelectorAll('[data-flag]').forEach(b => b.addEventListener('click', () => {
+        const w = Number(b.dataset.flag);
+        const nf = !state.weekFlags[state.level][w];
+        state.weekFlags[state.level][w] = nf;
+        if (nf) state.weeksDone[state.level][w] = false;
+        saveState();
+        renderHeader();
+        renderRoadmap();
+        renderBacklog();
+        renderCharts();
+        showToast(nf ? 'सप्ताह ' + w + ' बैकलॉग में जोड़ा गया।' : 'बैकलॉग से हटाया गया।');
+      }));
+    }
+
+    function renderBacklog() {
+      const isL1 = state.level === 'L1';
+      document.getElementById('priorityText').textContent = isL1
+        ? '1) भाग 1: राज. भूगोल-इतिहास-संस्कृति (100 अंक) → 2) भाग 2: राज. GK व RTE (80 अंक) → 3) भाग 4: शिक्षण विधियाँ (40 अंक) → 4) भाग 3, 5 व 6 (80 अंक)।'
+        : '1) भाग 3: गणित व विज्ञान (120 अंक) → 2) भाग 1: राज. भूगोल-इतिहास-संस्कृति (80 अंक) → 3) भाग 2: राज. GK व RTE (50 अंक) → 4) भाग 4, 5 व 6 (50 अंक)।';
+
+      const flagMap = state.weekFlags[state.level] || {};
+      const flaggedWeeks = ROADMAP.filter(r => flagMap[r.w]);
+      const customs = state.customBacklog.filter(x => x.level === state.level);
+      const total = flaggedWeeks.length + customs.length;
+
+      const badge = document.getElementById('backlogBadge');
+      if (total > 0) { badge.textContent = total; badge.classList.remove('hidden'); }
+      else badge.classList.add('hidden');
+
+      const list = document.getElementById('backlogList');
+      if (total === 0) {
+        list.innerHTML = '<div class="card" style="text-align:center;font-size:12px;color:var(--text-muted);padding:20px;">🎉 कोई बैकलॉग नहीं है! बहुत बढ़िया चल रहा है।</div>';
+        return;
+      }
+
+      let html = '';
+      flaggedWeeks.forEach(r => {
+        html += `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-color:var(--rose-border);">
+            <div style="min-width:0;">
+              <div style="font-size:11px;font-weight:700;color:var(--rose);">सप्ताह ${r.w} · ${r.month}</div>
+              <div style="font-size:13px;margin-top:2px;">${escapeHtml(isL1 ? r.L1 : r.L2)}</div>
+            </div>
+            <button type="button" data-clear-week="${r.w}" class="btn-teal" style="padding:6px 10px;font-size:11px;flex-shrink:0;">पूरा</button>
+          </div>
+        `;
+      });
+      customs.forEach(c => {
+        html += `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="font-size:13px;min-width:0;word-break:break-word;">${escapeHtml(c.text)}</div>
+            <button type="button" data-clear-custom="${escapeHtml(c.id)}" class="btn-teal" style="padding:6px 10px;font-size:11px;flex-shrink:0;">हटाएँ</button>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+
+      list.querySelectorAll('[data-clear-week]').forEach(b => b.addEventListener('click', () => {
+        const w = Number(b.dataset.clearWeek);
+        state.weekFlags[state.level][w] = false;
+        state.weeksDone[state.level][w] = true;
+        saveState();
+        renderAll();
+        showToast('बैकलॉग पूरा हो गया!');
+      }));
+      list.querySelectorAll('[data-clear-custom]').forEach(b => b.addEventListener('click', () => {
+        state.customBacklog = state.customBacklog.filter(x => x.id !== b.dataset.clearCustom);
+        saveState();
+        renderBacklog();
+        renderCharts();
+        showToast('टॉपिक हटाया गया।');
+      }));
+    }
+
+    function renderMocks() {
+      const cut = state.level === 'L1' ? '185.70' : '216.17';
+      document.getElementById('cutoffHint').textContent = (state.level === 'L1' ? 'L1 सामान्य 2026 कट-ऑफ: ' : 'L2 गणित-विज्ञान 2026 कट-ऑफ: ') + cut + ' · टॉप रैंक लक्ष्य: 245+';
+      computeScore();
+
+      const arr = state.mocks[state.level] || [];
+      if (arr.length === 0) {
+        document.getElementById('mockAvg').textContent = 'औसत: —';
+        document.getElementById('mockLogList').innerHTML = '<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:12px;">अभी कोई मॉक टेस्ट सेव नहीं हुआ है।</div>';
+        return;
+      }
+      const avg = arr.reduce((a, b) => a + b.score, 0) / arr.length;
+      document.getElementById('mockAvg').textContent = 'औसत: ' + avg.toFixed(1) + '/300';
+      document.getElementById('mockLogList').innerHTML = arr.map(m => `
+        <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="num" style="font-size:14px;font-weight:700;">${Number(m.score).toFixed(2)} / 300</span>
+              <span style="font-size:11px;color:var(--text-muted);">${escapeHtml(m.date)}</span>
+            </div>
+            <div class="num" style="font-size:11px;color:var(--text-soft);margin-top:2px;">सही: ${m.c} · गलत: ${m.w} · खाली: ${m.b}</div>
+            ${m.weak ? `<div style="font-size:11px;color:var(--amber);margin-top:2px;word-break:break-word;">कमजोर: ${escapeHtml(m.weak)}</div>` : ''}
+          </div>
+          <button type="button" data-del-mock="${escapeHtml(m.id)}" style="border:none;background:none;color:var(--rose);font-size:11px;font-weight:700;cursor:pointer;">हटाएँ</button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-del-mock]').forEach(b => b.addEventListener('click', () => {
+        state.mocks[state.level] = state.mocks[state.level].filter(x => x.id !== b.dataset.delMock);
+        saveState();
+        renderMocks();
+        renderCharts();
+      }));
+    }
+
+    function renderDuoList() {
+      document.getElementById('myDuoCode').value = encodeDuoCode();
+      const box = document.getElementById('duoList');
+      if (!state.friends.length) {
+        box.innerHTML = '<div style="font-size:11px;color:var(--text-muted);text-align:center;padding:8px 0;">अभी कोई दोस्त नहीं जोड़ा गया है।</div>';
+        return;
+      }
+      box.innerHTML = state.friends.map(fr => `
+        <div class="duo-card">
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <span style="font-size:22px;">${escapeHtml(fr.avatar)}</span>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;">${escapeHtml(fr.name)} <span style="font-size:10px;color:var(--text-muted);">(${fr.level})</span></div>
+              <div class="num" style="font-size:11px;color:var(--text-muted);">${fr.weeks}/32 सप्ताह (${fr.pct}%) · मॉक: ${fr.mockAvg || '—'} · फोकस: ${fr.focusMins} मि.</div>
+            </div>
+          </div>
+          <button type="button" data-del-fr="${escapeHtml(fr.id)}" style="border:none;background:none;color:var(--rose);font-size:12px;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-del-fr]').forEach(b => b.addEventListener('click', () => {
+        state.friends = state.friends.filter(x => x.id !== b.dataset.delFr);
+        saveState();
+        renderDuoList();
+      }));
+    }
+
+    function renderCharts() {
+      const acc = getCurrentAccount();
+      const isL1 = state.level === 'L1';
+      document.getElementById('chartUserLabel').textContent = acc.avatar + ' ' + acc.name + ' · ' + (isL1 ? 'लेवल-1' : 'लेवल-2 गणित-विज्ञान');
+
+      const doneCnt = ROADMAP.filter(r => state.weeksDone[state.level][r.w]).length;
+      const focusMins = state.focusLogs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+      const mocks = state.mocks[state.level] || [];
+      const avg = mocks.length ? (mocks.reduce((a, b) => a + b.score, 0) / mocks.length).toFixed(1) : '—';
+      const backlogCnt = ROADMAP.filter(r => state.weekFlags[state.level][r.w]).length + state.customBacklog.filter(x => x.level === state.level).length;
+
+      document.getElementById('kpiWeeks').textContent = doneCnt + ' / 32';
+      document.getElementById('kpiFocus').textContent = focusMins >= 60 ? (focusMins / 60).toFixed(1) + ' घं.' : focusMins + ' मि.';
+      document.getElementById('kpiMockAvg').textContent = avg === '—' ? '—' : avg + '/300';
+      document.getElementById('kpiBacklog').textContent = String(backlogCnt);
+
+      // Pure offline SVG Monthly Bar Chart
+      const isDark = meta.theme === 'dark';
+      const textCol = isDark ? '#CBD5E1' : '#475569';
+      const gridCol = isDark ? '#334155' : '#E2E8F0';
+      const barCol = isL1 ? (isDark ? '#818CF8' : '#4F46E5') : (isDark ? '#2DD4BF' : '#0D9488');
+
+      let bars = '';
+      MONTHS_ORDER.forEach((m, i) => {
+        const doneInM = ROADMAP.filter(r => r.month === m && state.weeksDone[state.level][r.w]).length;
+        const x = 22 + i * 38;
+        const maxH = 92;
+        const h = (doneInM / 4) * maxH;
+        const y = 110 - h;
+        bars += `<rect x="${x}" y="${110 - maxH}" width="24" height="${maxH}" rx="6" fill="${gridCol}" opacity="0.55"/>`;
+        if (doneInM > 0) bars += `<rect x="${x}" y="${y}" width="24" height="${h}" rx="6" fill="${barCol}"/>`;
+        bars += `<text x="${x + 12}" y="${126}" font-size="10" text-anchor="middle" fill="${textCol}">${MONTHS_SHORT[i]}</text>`;
+        bars += `<text x="${x + 12}" y="${Math.max(14, y - 4)}" font-size="10" font-weight="700" text-anchor="middle" fill="${textCol}">${doneInM}/4</text>`;
+      });
+      document.getElementById('monthlyChartBox').innerHTML = `<svg viewBox="0 0 340 138" style="width:100%;height:auto;display:block;">${bars}</svg>`;
+
+      // Pure offline SVG Mock Score Line Chart
+      const mockBox = document.getElementById('mockChartBox');
+      if (mocks.length === 0) {
+        mockBox.innerHTML = '<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:18px 8px;background:var(--bg-soft);border-radius:12px;">मॉक टैब में स्कोर सेव करते ही यहाँ आपका प्रगति ग्राफ बनेगा।</div>';
+      } else {
+        const chrono = [...mocks].reverse().slice(-10);
+        const cutVal = isL1 ? 185.7 : 216.17;
+        const yMap = v => 120 - (Math.max(0, Math.min(300, v)) / 300) * 100;
+        const pts = chrono.map((m, idx) => {
+          const x = chrono.length === 1 ? 175 : 34 + (idx * (282 / (chrono.length - 1)));
+          return { x, y: yMap(m.score), score: m.score, date: m.date };
+        });
+        const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const cutY = yMap(cutVal).toFixed(1);
+        const tgtY = yMap(245).toFixed(1);
+        const dots = pts.map(p => `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${barCol}" />
+          <text x="${p.x.toFixed(1)}" y="${Math.max(12, p.y - 8).toFixed(1)}" font-size="9" font-weight="700" text-anchor="middle" fill="${textCol}">${Math.round(p.score)}</text>
+        `).join('');
+        mockBox.innerHTML = `
+          <svg viewBox="0 0 340 138" style="width:100%;height:auto;display:block;">
+            <line x1="28" y1="${tgtY}" x2="326" y2="${tgtY}" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="26" y="${Number(tgtY) + 3}" font-size="9" text-anchor="end" fill="#059669">245</text>
+            <line x1="28" y1="${cutY}" x2="326" y2="${cutY}" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="26" y="${Number(cutY) + 3}" font-size="9" text-anchor="end" fill="#D97706">${Math.round(cutVal)}</text>
+            <line x1="28" y1="120" x2="326" y2="120" stroke="${gridCol}" stroke-width="1"/>
+            ${pts.length > 1 ? `<polyline points="${poly}" fill="none" stroke="${barCol}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+            ${dots}
+          </svg>
+        `;
+      }
+
+      renderDuoList();
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderHeader();
+      renderToday();
+      renderRoadmap();
+      renderBacklog();
+      renderMocks();
+      renderCharts();
+      setTab(state.tab);
+    }
+
+    loadMeta();
+    loadCurrentUser();
+    renderAll();
+  </script>
+
+  <script src="./firebase-config.js"></script>
+  <script type="module">
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const cfg = window.REET_FIREBASE_CONFIG;
+    const isConfigured = cfg && cfg.apiKey && !cfg.apiKey.includes('यहाँ_');
+    const statusEl = document.getElementById('cloudStatusText');
+    const dotEl = document.getElementById('cloudDot');
+    const loginBtn = document.getElementById('cloudLoginBtn');
+    const roomBox = document.getElementById('cloudRoomBox');
+    const userInfoEl = document.getElementById('cloudUserInfo');
+    const roomInp = document.getElementById('duoRoomInp');
+    const joinBtn = document.getElementById('joinRoomBtn');
+    const partnerBox = document.getElementById('cloudPartnerBox');
+    const logoutBtn = document.getElementById('cloudLogoutBtn');
+
+    if (isConfigured) {
+      try {
+        const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }, { getFirestore, doc, setDoc, collection, onSnapshot }] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js')
+        ]);
+
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+        let unsubRoom = null;
+        let currentUser = null;
+        let activeRoom = localStorage.getItem('reet_duo_room') || '';
+        if (activeRoom) roomInp.value = activeRoom;
+
+        const buildSnapshot = () => {
+          const acc = typeof getCurrentAccount === 'function' ? getCurrentAccount() : { name: 'दोस्त', avatar: '📚' };
+          const lvl = state?.level || 'L1';
+          const doneCnt = (typeof ROADMAP !== 'undefined') ? ROADMAP.filter(r => state.weeksDone?.[lvl]?.[r.w]).length : 0;
+          const mocks = state?.mocks?.[lvl] || [];
+          const avg = mocks.length ? Number((mocks.reduce((a, b) => a + b.score, 0) / mocks.length).toFixed(1)) : 0;
+          const focusMins = (state?.focusLogs || []).reduce((a, b) => a + (Number(b.mins) || 0), 0);
+          return {
+            uid: currentUser.uid,
+            name: acc.name || currentUser.displayName || 'दोस्त',
+            avatar: acc.avatar || '📚',
+            level: lvl,
+            weeks: doneCnt,
+            pct: Math.round((doneCnt / 32) * 100),
+            mockAvg: avg,
+            focusMins,
+            updatedAt: new Date().toISOString()
+          };
+        };
+
+        const pushToRoom = async (room) => {
+          if (!currentUser || !room) return;
+          const clean = room.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+          if (!clean) return;
+          activeRoom = clean;
+          localStorage.setItem('reet_duo_room', clean);
+          await setDoc(doc(db, 'duoRooms', clean, 'members', currentUser.uid), buildSnapshot(), { merge: true });
+
+          if (unsubRoom) unsubRoom();
+          unsubRoom = onSnapshot(collection(db, 'duoRooms', clean, 'members'), (snap) => {
+            const members = [];
+            snap.forEach(d => members.push(d.data()));
+            if (!members.length) {
+              partnerBox.innerHTML = '';
+              return;
+            }
+            partnerBox.innerHTML = members.map(m => `
+              <div class="duo-card" style="margin-top:6px;">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <span style="font-size:20px;">${escapeHtml(m.avatar || '🎓')}</span>
+                  <div style="min-width:0;">
+                    <div style="font-size:12px;font-weight:700;">${escapeHtml(m.name)} ${m.uid === currentUser.uid ? '(आप)' : ''}</div>
+                    <div class="num" style="font-size:11px;color:var(--text-muted);">${m.level} · ${m.weeks}/32 (${m.pct}%) · मॉक: ${m.mockAvg || '—'} · फोकस: ${m.focusMins} मि.</div>
+                  </div>
+                </div>
+              </div>
+            `).join('');
+          });
+          statusEl.textContent = 'लाइव सिंक चालू (रूम: ' + clean + ')';
+          dotEl.style.background = '#059669';
+          if (typeof showToast === 'function') showToast('☁️ लाइव Duo रूम "' + clean + '" से जुड़ गए!');
+        };
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            loginBtn.classList.add('hidden');
+            roomBox.classList.remove('hidden');
+            userInfoEl.textContent = 'लॉगिन: ' + (user.displayName || user.email);
+            statusEl.textContent = 'कनेक्टेड — रूम कोड डालकर सिंक करें';
+            dotEl.style.background = '#4F46E5';
+            if (activeRoom) pushToRoom(activeRoom).catch(() => {});
+          } else {
+            if (unsubRoom) { unsubRoom(); unsubRoom = null; }
+            loginBtn.classList.remove('hidden');
+            roomBox.classList.add('hidden');
+            statusEl.textContent = 'लाइव सिंक तैयार है — साइन इन करें';
+            dotEl.style.background = '#D97706';
+          }
+        });
+
+        loginBtn.addEventListener('click', () => signInWithPopup(auth, provider).catch(err => showToast('लॉगिन रद्द/त्रुटि: ' + err.message)));
+        logoutBtn.addEventListener('click', () => signOut(auth));
+        joinBtn.addEventListener('click', () => pushToRoom(roomInp.value).catch(err => showToast('सिंक त्रुटि: ' + err.message)));
+
+        // Auto-sync whenever user saves local state
+        const origSave = window.saveState;
+        if (typeof origSave === 'function') {
+          window.saveState = function () {
+            origSave();
+            if (currentUser && activeRoom) {
+              clearTimeout(window.__cloudSyncDeb);
+              window.__cloudSyncDeb = setTimeout(() => {
+                setDoc(doc(db, 'duoRooms', activeRoom, 'members', currentUser.uid), buildSnapshot(), { merge: true }).catch(() => {});
+              }, 1200);
+            }
+          };
+        }
+      } catch (e) {
+        statusEl.textContent = 'इंटरनेट नहीं है — ऑफ़लाइन मोड सक्रिय';
+        dotEl.style.background = '#94A3B8';
+      }
+    }
+  </script>
+</body>
+</html>

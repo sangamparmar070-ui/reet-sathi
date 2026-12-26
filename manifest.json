@@ -1,0 +1,17 @@
+{
+  "name": "REET साथी — 8-माह स्टडी ट्रैकर",
+  "short_name": "REET साथी",
+  "description": "राजस्थान 3rd ग्रेड शिक्षक (L1 व L2 गणित-विज्ञान) 8-माह ऑफ़लाइन + लाइव Duo ट्रैकर",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EEF2FF",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
